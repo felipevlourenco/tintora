@@ -22,6 +22,7 @@ export const Default: Story = {};
 
 export const WithImage: Story = { args: { src: photo } };
 
+/** 32, 40 and 48px, the heights of Button's sizes. Medium is the default. */
 export const Sizes: Story = {
     render: (args) => (
         <div style={row}>

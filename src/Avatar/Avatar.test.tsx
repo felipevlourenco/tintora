@@ -8,7 +8,7 @@ import { Avatar, type AvatarProps } from './Avatar';
 // Vitest blanks CSS imports, so read the stylesheet source directly.
 const css = readFileSync(join(import.meta.dirname, 'Avatar.css'), 'utf8');
 
-const sizes = { small: 32, medium: 40, large: 44 } as const;
+const sizes = { small: 32, medium: 40, large: 48 } as const;
 const photo = 'https://example.com/felipe.png';
 
 const setup = (props: Partial<AvatarProps> = {}) =>
@@ -181,9 +181,9 @@ describe('Avatar', () => {
                 expect(
                     css.match(new RegExp(`\\${selector}\\s*\\{`, 'g')),
                 ).toHaveLength(1);
-                const body = rule(selector);
-                expect(body).toMatch(new RegExp(`width:\\s*${px}px`));
-                expect(body).toMatch(new RegExp(`height:\\s*${px}px`));
+                expect(rule(selector)).toMatch(
+                    new RegExp(`--tintora-avatar-size:\\s*${px}px`),
+                );
             },
         );
 
@@ -210,12 +210,18 @@ describe('Avatar', () => {
             expect(body).toMatch(/object-fit:\s*cover/);
         });
 
-        it('uses bold text', () => {
-            for (const name of Object.keys(sizes)) {
-                expect(rule(`.tintora-avatar--${name}`)).toMatch(
-                    /font-weight:\s*var\(--tintora-font-weight-bold\)/,
-                );
-            }
+        it('is a square of the size variable', () => {
+            const body = rule('.tintora-avatar');
+            expect(body).toMatch(/width:\s*var\(--tintora-avatar-size\)/);
+            expect(body).toMatch(/height:\s*var\(--tintora-avatar-size\)/);
+        });
+
+        // Set once on the base class: the sizes used to repeat it.
+        it('uses bold text at every size', () => {
+            expect(rule('.tintora-avatar')).toMatch(
+                /font-weight:\s*var\(--tintora-font-weight-bold\)/,
+            );
+            expect(css.match(/(^|[\s;{])font-weight:/g)).toHaveLength(1);
         });
 
         it('has no hardcoded colours outside the avatar fill', () => {

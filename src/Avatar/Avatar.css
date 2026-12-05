@@ -3,6 +3,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    width: var(--tintora-avatar-size);
+    height: var(--tintora-avatar-size);
     overflow: hidden;
     border-radius: var(--tintora-radius-pill);
     color: var(--tintora-color-ink);
@@ -18,22 +20,17 @@
     object-fit: cover;
 }
 
-/* Sizes */
+/* Sizes: 32, 40 and 48px, the heights of Button's sizes. The initials stay
+   about a third of the circle. */
 .tintora-avatar--small {
+    --tintora-avatar-size: 32px;
     --tintora-avatar-font-size: 0.6875rem; /* 11 */
-    width: 32px;
-    height: 32px;
-    font-weight: var(--tintora-font-weight-bold);
 }
 .tintora-avatar--medium {
+    --tintora-avatar-size: 40px;
     --tintora-avatar-font-size: 0.8125rem; /* 13 */
-    width: 40px;
-    height: 40px;
-    font-weight: var(--tintora-font-weight-bold);
 }
 .tintora-avatar--large {
-    --tintora-avatar-font-size: 0.875rem; /* 14 */
-    width: 44px;
-    height: 44px;
-    font-weight: var(--tintora-font-weight-bold);
+    --tintora-avatar-size: 48px;
+    --tintora-avatar-font-size: 1rem; /* 16 */
 }
