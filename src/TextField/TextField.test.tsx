@@ -58,6 +58,21 @@ describe('TextField', () => {
         expect(screen.getByLabelText('Full name')).toBeValid();
     });
 
+    it('is large by default', () => {
+        setup();
+        expect(screen.getByLabelText('Full name')).toHaveClass(
+            'tintora-textfield__input',
+            'tintora-textfield__input--large',
+        );
+    });
+
+    it('applies the size class', () => {
+        setup({ size: 'small' });
+        const input = screen.getByLabelText('Full name');
+        expect(input).toHaveClass('tintora-textfield__input--small');
+        expect(input).not.toHaveClass('tintora-textfield__input--large');
+    });
+
     it('keeps a consumer aria-describedby alongside the hint', () => {
         setup({ hint: 'A hint', 'aria-describedby': 'extra' });
         const describedBy = screen
