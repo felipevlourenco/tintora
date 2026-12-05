@@ -1,7 +1,13 @@
 .tintora-tag {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: var(--tintora-tag-height);
+    padding: 0 var(--tintora-tag-padding-x);
+    border-radius: var(--tintora-radius-pill);
     white-space: nowrap;
     font: var(--tintora-font-caption);
+    font-size: var(--tintora-tag-font-size);
     font-weight: var(--tintora-font-weight-semibold);
 }
 
@@ -25,16 +31,19 @@
     color: var(--tintora-chip-fg);
 }
 
-/* Sizes */
+/* Sizes: a set height, so each one is whole pixels whatever the font. */
 .tintora-tag--small {
-    padding: 2px 8px;
-    border-radius: var(--tintora-radius-8);
+    --tintora-tag-height: 18px;
+    --tintora-tag-padding-x: 8px;
+    --tintora-tag-font-size: 0.625rem; /* 10px */
 }
 .tintora-tag--medium {
-    padding: 3px 9px;
-    border-radius: var(--tintora-radius-8);
+    --tintora-tag-height: 20px;
+    --tintora-tag-padding-x: 10px;
+    --tintora-tag-font-size: 0.6875rem; /* 11px */
 }
 .tintora-tag--large {
-    padding: 5px 12px;
-    border-radius: var(--tintora-radius-12);
+    --tintora-tag-height: 24px;
+    --tintora-tag-padding-x: 12px;
+    --tintora-tag-font-size: 0.75rem; /* 12px */
 }
