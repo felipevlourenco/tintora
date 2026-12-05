@@ -312,5 +312,14 @@ describe('Button', () => {
                 '--tintora-button-bg-pressed: var(--tintora-color-accent-deep-pressed)',
             );
         });
+
+        // Each size used to repeat the same bold weight.
+        it('sets the bold weight once, on the base class', () => {
+            const base = css.match(/\.tintora-button \{[^}]*\}/)?.[0];
+            expect(base).toContain(
+                '--tintora-button-font-weight: var(--tintora-font-weight-bold)',
+            );
+            expect(css.match(/--tintora-button-font-weight:/g)).toHaveLength(1);
+        });
     });
 });
