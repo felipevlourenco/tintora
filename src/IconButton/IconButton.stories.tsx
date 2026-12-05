@@ -64,6 +64,10 @@ export const NavSelected: Story = {
 
 const roundSizes = ['small', 'medium', 'large'] as const;
 
+/**
+ * 32, 40 and 48px, the same heights as Button. Large is the default because
+ * only it meets the 44px minimum touch target.
+ */
 export const RoundSizes: Story = {
     render: (args) => (
         <div style={row}>

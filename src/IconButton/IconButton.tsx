@@ -39,9 +39,12 @@ type Shared = Omit<
 export type IconButtonProps = Shared &
     (
         | {
-              /** Filled circle. 32 / 36 / 44. */
+              /** Filled circle. 32 / 40 / 48, the same heights as Button. */
               variant?: 'round';
-              /** Large is the default: it meets the 44px hit area. */
+              /**
+               * Large is the default, unlike Button's medium: only large meets
+               * the 44px minimum touch target.
+               */
               size?: IconButtonSizes;
               selected?: never;
           }
