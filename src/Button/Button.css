@@ -1,5 +1,7 @@
 .tintora-button {
     --tintora-button-border: 1px solid transparent;
+    /* Every size is bold; set once here so a variant can still override it. */
+    --tintora-button-font-weight: var(--tintora-font-weight-bold);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -27,21 +29,18 @@
     --tintora-button-padding-x: 14px;
     --tintora-button-border-radius: 16px;
     --tintora-button-font-size: 12px;
-    --tintora-button-font-weight: var(--tintora-font-weight-bold);
 }
 .tintora-button--medium {
     --tintora-button-height: 40px;
     --tintora-button-padding-x: 18px;
     --tintora-button-border-radius: 20px;
     --tintora-button-font-size: 13px;
-    --tintora-button-font-weight: var(--tintora-font-weight-bold);
 }
 .tintora-button--large {
     --tintora-button-height: 48px;
     --tintora-button-padding-x: 24px;
     --tintora-button-border-radius: 24px;
     --tintora-button-font-size: 14px;
-    --tintora-button-font-weight: var(--tintora-font-weight-bold);
 }
 
 /* Icon slots: the side with an icon gets 4px less padding */
