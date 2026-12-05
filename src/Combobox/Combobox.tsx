@@ -32,6 +32,7 @@ interface ComboboxBaseProps<T extends string> extends Omit<
     | 'role'
     | 'children'
     | 'list'
+    | 'size'
 > {
     /** Always visible: a combobox is never unlabeled. */
     label: string;
@@ -46,6 +47,8 @@ interface ComboboxBaseProps<T extends string> extends Omit<
      * @default 'No results'
      */
     emptyLabel?: string;
+    /** The same heights as TextField: 32, 40 and 48px. */
+    size?: 'small' | 'medium' | 'large';
 }
 
 interface ControlledProps<T extends string> {
@@ -79,6 +82,7 @@ export function Combobox<T extends string>({
     error,
     name,
     emptyLabel = 'No results',
+    size = 'large',
     value,
     defaultValue,
     onValueChange,
@@ -277,7 +281,11 @@ export function Combobox<T extends string>({
                         }
                         disabled={disabled}
                         required={required}
-                        className="tintora-textfield__input tintora-combobox__input"
+                        className={clsx(
+                            'tintora-textfield__input',
+                            `tintora-textfield__input--${size}`,
+                            'tintora-combobox__input',
+                        )}
                         value={query ?? selectedOption?.label ?? ''}
                         onChange={handleChange}
                         onClick={handleClick}
