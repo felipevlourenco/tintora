@@ -49,6 +49,21 @@ export const Disabled: Story = {
     args: { defaultValue: 'Alex Moreno', disabled: true },
 };
 
+/**
+ * 32, 40 and 48px, the same heights as Button's sizes. The default is `large`;
+ * Button's is `medium`, so set both when they share a row.
+ */
+export const Sizes: Story = {
+    render: (args) => (
+        <div style={{ display: 'grid', gridTemplateColumns: '240px', gap: 24 }}>
+            <TextField {...args} size="small" label="Small" />
+            <TextField {...args} size="medium" label="Medium" />
+            <TextField {...args} size="large" label="Large" />
+        </div>
+    ),
+    args: { defaultValue: 'Alex Moreno' },
+};
+
 /** Every state, like the design. Hover and focus are forced. */
 export const States: Story = {
     parameters: {

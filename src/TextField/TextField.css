@@ -1,4 +1,9 @@
 .tintora-textfield {
+    /* Large, the default size. Textarea and Combobox, which have no size,
+       get these too. */
+    --tintora-textfield-height: 48px;
+    --tintora-textfield-padding-x: 16px;
+    --tintora-textfield-radius: var(--tintora-radius-16);
     --tintora-textfield-font-size: 0.8125rem; /* 13px: control text, not on the type scale */
     display: inline-flex;
     flex-direction: column;
@@ -16,10 +21,10 @@
 
 .tintora-textfield__input {
     box-sizing: border-box;
-    height: 48px;
-    padding: 0 16px;
+    height: var(--tintora-textfield-height);
+    padding: 0 var(--tintora-textfield-padding-x);
     border: 1px solid var(--tintora-border-field);
-    border-radius: var(--tintora-radius-16);
+    border-radius: var(--tintora-textfield-radius);
     font-family: inherit;
     font-size: var(--tintora-textfield-font-size);
     color: var(--tintora-text);
@@ -47,6 +52,20 @@
 }
 .tintora-textfield__input:disabled {
     cursor: not-allowed;
+}
+
+/* Sizes set variables only, so Textarea's and Combobox's padding overrides
+   still win. Large is the default above. The radius grows with the height,
+   so every size keeps the same corner and none turns into a pill. */
+.tintora-textfield__input--small {
+    --tintora-textfield-height: 32px;
+    --tintora-textfield-padding-x: 12px;
+    --tintora-textfield-radius: var(--tintora-radius-12);
+    --tintora-textfield-font-size: 0.75rem; /* 12px */
+}
+.tintora-textfield__input--medium {
+    --tintora-textfield-height: 40px;
+    --tintora-textfield-radius: var(--tintora-radius-14);
 }
 
 .tintora-textfield__hint {
