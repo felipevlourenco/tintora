@@ -20,17 +20,17 @@
     height: var(--tintora-icon-button-icon-size);
 }
 
-/* Round sizes */
+/* Round sizes: the same heights as Button's sizes of the same name. */
 .tintora-icon-button.tintora-icon-button--small {
     --tintora-button-height: 32px;
     --tintora-icon-button-icon-size: 14px;
 }
 .tintora-icon-button.tintora-icon-button--medium {
-    --tintora-button-height: 36px;
-    --tintora-icon-button-icon-size: 15px;
+    --tintora-button-height: 40px;
+    --tintora-icon-button-icon-size: 16px;
 }
 .tintora-icon-button.tintora-icon-button--large {
-    --tintora-button-height: 44px;
+    --tintora-button-height: 48px;
     --tintora-icon-button-icon-size: 18px;
 }
 

@@ -1,8 +1,15 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoA11yViolations } from '../test-utils';
 import { IconButton, type IconButtonProps } from './IconButton';
+
+const read = (file: string) =>
+    readFileSync(join(import.meta.dirname, file), 'utf8');
+const css = read('IconButton.css');
+const buttonCss = read('../Button/Button.css');
 
 // The props are a union, so tests pass them loosely and let the component sort them out.
 type LooseProps = Partial<Record<keyof IconButtonProps, unknown>> &
@@ -151,6 +158,31 @@ describe('IconButton', () => {
             setup({ variant: 'nav', selected: true });
             expect(screen.getByRole('button')).not.toHaveAttribute('selected');
         });
+    });
+
+    // jsdom has no layout, so compare the stylesheets: a round IconButton and
+    // a Button of the same size must share a row at the same height.
+    describe('stylesheet', () => {
+        const height = (source: string, selector: string) =>
+            source.match(
+                new RegExp(
+                    `${selector}\\s*\\{[^}]*--tintora-button-height:\\s*([^;]+);`,
+                ),
+            )?.[1];
+
+        it.each(['small', 'medium', 'large'])(
+            'is as tall as a %s Button',
+            (size) => {
+                const own = height(
+                    css,
+                    `\\.tintora-icon-button\\.tintora-icon-button--${size}`,
+                );
+                expect(own).toBeDefined();
+                expect(own).toBe(
+                    height(buttonCss, `\\.tintora-button--${size}`),
+                );
+            },
+        );
     });
 
     describe('accessibility (axe)', () => {

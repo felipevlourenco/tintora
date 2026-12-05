@@ -89,8 +89,8 @@ body:has(.tintora-modal:modal) {
 
 .tintora-modal__title {
     margin: 0;
-    /* Keep a long title clear of the close button. */
-    padding-inline-end: 44px;
+    /* Keep a long title 18px clear of the 40px close button. */
+    padding-inline-end: 48px;
     font-size: 20px;
     font-weight: var(--tintora-font-weight-bold);
     line-height: var(--tintora-line-height-tight);
