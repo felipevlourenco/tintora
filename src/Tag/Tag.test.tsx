@@ -98,6 +98,22 @@ describe('Tag', () => {
                 expect(css.match(rule)).toHaveLength(1);
             },
         );
+
+        // Every size once used the same 11px text, so small and medium
+        // looked alike. Each size must set its own font size and height.
+        it.each(['font-size', 'height'])(
+            'gives each size its own %s',
+            (prop) => {
+                const values = sizes.map((size) => {
+                    const rule = new RegExp(
+                        `\\.tintora-tag--${size}\\s*\\{[^}]*--tintora-tag-${prop}:\\s*([^;]+);`,
+                    );
+                    return css.match(rule)?.[1];
+                });
+                expect(values).not.toContain(undefined);
+                expect(new Set(values).size).toBe(sizes.length);
+            },
+        );
     });
 
     describe('accessibility (axe)', () => {

@@ -31,6 +31,7 @@ export const Variants: Story = {
     ),
 };
 
+/** 18, 20 and 24px tall, with 10, 11 and 12px text. Medium is the default. */
 export const Sizes: Story = {
     render: (args) => (
         <div style={row}>
