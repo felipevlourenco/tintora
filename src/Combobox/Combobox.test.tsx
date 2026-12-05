@@ -81,6 +81,16 @@ describe('Combobox', () => {
             expect(container.firstElementChild).toHaveClass('mine');
         });
 
+        it('is large by default', () => {
+            setup();
+            expect(input()).toHaveClass('tintora-textfield__input--large');
+        });
+
+        it('applies the size class', () => {
+            setup({ size: 'small' });
+            expect(input()).toHaveClass('tintora-textfield__input--small');
+        });
+
         it('passes other props to the input', () => {
             const onFocus = vi.fn();
             setup({ id: 'city', required: true, onFocus });

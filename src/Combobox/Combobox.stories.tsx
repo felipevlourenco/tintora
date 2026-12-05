@@ -40,6 +40,18 @@ export const Default: Story = {};
  */
 export const Required: Story = { args: { required: true } };
 
+/** The same heights as TextField: 32, 40 and 48px. Large is the default. */
+export const Sizes: Story = {
+    render: (args: ComboboxProps<City>) => (
+        <div style={{ display: 'grid', gridTemplateColumns: '240px', gap: 24 }}>
+            <Combobox {...args} size="small" label="Small" />
+            <Combobox {...args} size="medium" label="Medium" />
+            <Combobox {...args} size="large" label="Large" />
+        </div>
+    ),
+    args: { defaultValue: 'rj' },
+};
+
 export const WithValue: Story = { args: { defaultValue: 'rj' } };
 
 export const WithHint: Story = {

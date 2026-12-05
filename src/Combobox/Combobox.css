@@ -8,7 +8,8 @@
 .tintora-textfield__input.tintora-combobox__input {
     flex: 1;
     min-width: 0;
-    padding-right: 40px;
+    /* The field's own padding, then 24px for the chevron and a gap. */
+    padding-right: calc(var(--tintora-textfield-padding-x) + 24px);
     text-overflow: ellipsis;
 }
 
@@ -19,6 +20,10 @@
     margin-block: auto;
     color: var(--tintora-text-muted);
     pointer-events: none;
+}
+/* The chevron sits in the field's side padding, which is smaller here. */
+.tintora-textfield__input--small + .tintora-combobox__chevron {
+    inset-inline-end: 12px;
 }
 .tintora-combobox__input[aria-expanded='true'] + .tintora-combobox__chevron {
     rotate: 180deg;
