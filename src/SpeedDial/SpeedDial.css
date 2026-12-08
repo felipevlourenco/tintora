@@ -1,0 +1,262 @@
+/* A column from the corner: the button at the edge, items stacking away from
+   it. The box itself lets presses through, so the gaps do not block the page. */
+.tintora-speed-dial {
+    display: flex;
+    gap: 16px;
+    pointer-events: none;
+    font-family: var(--tintora-font-family);
+}
+.tintora-speed-dial > .tintora-fab,
+.tintora-speed-dial__action,
+.tintora-speed-dial__card {
+    pointer-events: auto;
+}
+
+.tintora-speed-dial__list {
+    --tintora-speed-dial-shift: 12px;
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    /* Centres the 44px item circles on the 56px button. */
+    padding: 0 6px;
+    list-style: none;
+}
+/* `display: flex` above would otherwise beat the hidden attribute. */
+.tintora-speed-dial__list[hidden] {
+    display: none;
+}
+
+.tintora-speed-dial--bottom-end,
+.tintora-speed-dial--bottom-start,
+.tintora-speed-dial--bottom-end .tintora-speed-dial__list,
+.tintora-speed-dial--bottom-start .tintora-speed-dial__list {
+    flex-direction: column-reverse;
+}
+.tintora-speed-dial--top-end,
+.tintora-speed-dial--top-start,
+.tintora-speed-dial--top-end .tintora-speed-dial__list,
+.tintora-speed-dial--top-start .tintora-speed-dial__list {
+    flex-direction: column;
+}
+.tintora-speed-dial--top-end .tintora-speed-dial__list,
+.tintora-speed-dial--top-start .tintora-speed-dial__list {
+    --tintora-speed-dial-shift: -12px;
+}
+.tintora-speed-dial--bottom-end,
+.tintora-speed-dial--top-end,
+.tintora-speed-dial--bottom-end .tintora-speed-dial__list,
+.tintora-speed-dial--top-end .tintora-speed-dial__list {
+    align-items: flex-end;
+}
+.tintora-speed-dial--bottom-start,
+.tintora-speed-dial--top-start,
+.tintora-speed-dial--bottom-start .tintora-speed-dial__list,
+.tintora-speed-dial--top-start .tintora-speed-dial__list {
+    align-items: flex-start;
+}
+
+/* Items: text, then the icon on the side of the button. */
+.tintora-speed-dial__action,
+.tintora-speed-dial__card {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--tintora-color-ink);
+    text-align: start;
+}
+.tintora-speed-dial--bottom-start .tintora-speed-dial__action,
+.tintora-speed-dial--bottom-start .tintora-speed-dial__card,
+.tintora-speed-dial--top-start .tintora-speed-dial__action,
+.tintora-speed-dial--top-start .tintora-speed-dial__card {
+    flex-direction: row-reverse;
+}
+
+.tintora-speed-dial__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    max-width: min(260px, 100vw - 140px);
+    overflow-wrap: anywhere;
+}
+.tintora-speed-dial__label {
+    font: var(--tintora-font-label);
+}
+.tintora-speed-dial__description {
+    font: var(--tintora-font-body);
+    color: var(--tintora-text-on-card-muted);
+}
+.tintora-speed-dial__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border-radius: var(--tintora-radius-pill);
+    color: var(--tintora-color-accent-deep);
+}
+.tintora-speed-dial__icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* An action: a label chip beside a raised round button, one press target. */
+.tintora-speed-dial__action {
+    padding: 0;
+    border: 0;
+    border-radius: var(--tintora-radius-pill);
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+.tintora-speed-dial__action .tintora-speed-dial__text,
+.tintora-speed-dial__action .tintora-speed-dial__icon {
+    border: 1px solid var(--tintora-menu-border);
+    background: var(--tintora-menu-bg);
+    box-shadow: var(--tintora-shadow-tooltip);
+}
+.tintora-speed-dial__action .tintora-speed-dial__text {
+    padding: 8px 12px;
+    border-radius: var(--tintora-radius-10);
+}
+.tintora-speed-dial__action .tintora-speed-dial__icon {
+    width: 44px;
+    height: 44px;
+}
+@media (hover: hover) {
+    .tintora-speed-dial__action:hover .tintora-speed-dial__text,
+    .tintora-speed-dial__action:hover .tintora-speed-dial__icon {
+        background: var(--tintora-chip-bg);
+    }
+}
+.tintora-speed-dial__action:active .tintora-speed-dial__text,
+.tintora-speed-dial__action:active .tintora-speed-dial__icon {
+    background: var(--tintora-chip-bg-hover);
+}
+.tintora-speed-dial__action:focus-visible {
+    outline: 2px solid var(--tintora-focus);
+    outline-offset: 2px;
+}
+
+/* Information: one flat card with a tinted icon, so it does not look pressable.
+   Its edge and icon line up with the round buttons. */
+.tintora-speed-dial__card {
+    min-height: 44px;
+    padding: 5px;
+    padding-inline-start: 13px;
+    border: 1px solid var(--tintora-menu-border);
+    border-radius: var(--tintora-radius-16);
+    background: var(--tintora-menu-bg);
+    box-shadow: var(--tintora-shadow-tooltip);
+}
+.tintora-speed-dial--bottom-start .tintora-speed-dial__card,
+.tintora-speed-dial--top-start .tintora-speed-dial__card {
+    /* row-reverse puts the icon at the start, so the paddings swap. */
+    padding-inline: 5px 13px;
+}
+.tintora-speed-dial__card .tintora-speed-dial__icon {
+    width: 32px;
+    height: 32px;
+    background: var(--tintora-tint-accent);
+}
+.tintora-speed-dial__card:not(:has(.tintora-speed-dial__icon)) {
+    padding-inline: 13px;
+}
+
+/* The button's two icons share one spot. */
+.tintora-speed-dial__swap {
+    display: grid;
+}
+.tintora-speed-dial__swap > span {
+    display: inline-flex;
+    grid-area: 1 / 1;
+}
+.tintora-speed-dial__swap-open,
+.tintora-speed-dial > [aria-expanded='true'] .tintora-speed-dial__swap-closed {
+    opacity: 0;
+}
+.tintora-speed-dial > [aria-expanded='true'] .tintora-speed-dial__swap-open {
+    opacity: 1;
+}
+
+/* Motion. Items fade in from the button, one after another, and leave together
+   and quicker. allow-discrete keeps the list displayed until they are gone;
+   @starting-style gives the entrance something to start from. */
+.tintora-speed-dial__list {
+    transition: display var(--tintora-duration-fast) allow-discrete;
+}
+.tintora-speed-dial__item,
+.tintora-speed-dial__swap > span {
+    transition:
+        opacity var(--tintora-duration-base) cubic-bezier(0.23, 1, 0.32, 1),
+        transform var(--tintora-duration-base) cubic-bezier(0.23, 1, 0.32, 1);
+}
+.tintora-speed-dial__list[hidden] > .tintora-speed-dial__item {
+    opacity: 0;
+    transition-duration: var(--tintora-duration-fast);
+}
+/* On the way out they can no longer be pressed. */
+.tintora-speed-dial__list[hidden] > .tintora-speed-dial__item > * {
+    pointer-events: none;
+}
+@starting-style {
+    .tintora-speed-dial__item {
+        opacity: 0;
+    }
+}
+
+/* Reduced motion keeps the fades and drops everything that moves. */
+@media (prefers-reduced-motion: no-preference) {
+    .tintora-speed-dial__item {
+        transform-origin: right;
+    }
+    .tintora-speed-dial--bottom-start .tintora-speed-dial__item,
+    .tintora-speed-dial--top-start .tintora-speed-dial__item {
+        transform-origin: left;
+    }
+    /* transform-origin has no logical values, so right-to-left swaps them. */
+    .tintora-speed-dial__item:dir(rtl) {
+        transform-origin: left;
+    }
+    .tintora-speed-dial--bottom-start .tintora-speed-dial__item:dir(rtl),
+    .tintora-speed-dial--top-start .tintora-speed-dial__item:dir(rtl) {
+        transform-origin: right;
+    }
+    .tintora-speed-dial__list[hidden] > .tintora-speed-dial__item {
+        transform: translateY(var(--tintora-speed-dial-shift)) scale(0.9);
+    }
+    @starting-style {
+        .tintora-speed-dial__item {
+            transform: translateY(var(--tintora-speed-dial-shift)) scale(0.9);
+        }
+    }
+
+    .tintora-speed-dial__list:not([hidden]) > :nth-child(2) {
+        transition-delay: 30ms;
+    }
+    .tintora-speed-dial__list:not([hidden]) > :nth-child(3) {
+        transition-delay: 60ms;
+    }
+    .tintora-speed-dial__list:not([hidden]) > :nth-child(4) {
+        transition-delay: 90ms;
+    }
+    .tintora-speed-dial__list:not([hidden]) > :nth-child(n + 5) {
+        transition-delay: 120ms;
+    }
+
+    /* The icon turns into the close icon, whatever the two icons are. */
+    .tintora-speed-dial__swap-open {
+        transform: rotate(-90deg);
+    }
+    .tintora-speed-dial
+        > [aria-expanded='true']
+        .tintora-speed-dial__swap-closed {
+        transform: rotate(90deg);
+    }
+    .tintora-speed-dial
+        > [aria-expanded='true']
+        .tintora-speed-dial__swap-open {
+        transform: none;
+    }
+}

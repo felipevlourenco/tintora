@@ -357,3 +357,42 @@ test.describe('Tooltip', () => {
         expect(p.top - t.bottom).toBeCloseTo(6, 0);
     });
 });
+
+test.describe('SpeedDial', () => {
+    test('centres each item icon on the button, in all four corners', async ({
+        page,
+    }) => {
+        // Without the entrance, items are measured where they end up.
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await open(page, 'components-speeddial--corners');
+        // `display: flex` on the list must not beat its hidden attribute.
+        await expect(
+            page.locator('.tintora-speed-dial__list').first(),
+        ).toBeHidden();
+
+        for (const edge of ['top', 'bottom']) {
+            for (const side of ['start', 'end']) {
+                const dial = page.locator(
+                    `.tintora-speed-dial--${edge}-${side}`,
+                );
+                await dial.locator('.tintora-fab').click();
+                const button = await rect(dial.locator('.tintora-fab'));
+                const icons = dial.locator('.tintora-speed-dial__icon');
+                await expect(icons).toHaveCount(2);
+                for (const icon of await icons.all()) {
+                    const box = await rect(icon);
+                    expect(box.left + box.width / 2).toBeCloseTo(
+                        button.left + button.width / 2,
+                        0,
+                    );
+                    // Items open away from the edge the button sits on.
+                    if (edge === 'top') {
+                        expect(box.top).toBeGreaterThan(button.bottom);
+                    } else {
+                        expect(box.bottom).toBeLessThan(button.top);
+                    }
+                }
+            }
+        }
+    });
+});
