@@ -1,0 +1,48 @@
+/* A primary Button as a 56px circle. The doubled selector beats Button's size
+   class whatever the stylesheet order. */
+.tintora-button.tintora-fab {
+    --tintora-button-height: 56px;
+    --tintora-button-padding-x: 0px;
+    --tintora-button-border-radius: var(--tintora-radius-pill);
+    width: var(--tintora-button-height);
+    flex-shrink: 0;
+}
+
+.tintora-fab__icon {
+    display: inline-flex;
+}
+.tintora-fab__icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Corners. Set --tintora-fab-offset to move away from the edges, for example
+   to clear a bottom navigation bar. */
+.tintora-fab-corner {
+    position: fixed;
+    z-index: var(--tintora-fab-z-index, 100);
+}
+.tintora-fab-corner--absolute {
+    position: absolute;
+}
+/* A screen corner also keeps clear of the notch and the home indicator. */
+.tintora-fab-corner:not(.tintora-fab-corner--absolute) {
+    margin: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+        env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.tintora-fab-corner--bottom-end,
+.tintora-fab-corner--bottom-start {
+    inset-block-end: var(--tintora-fab-offset, 24px);
+}
+.tintora-fab-corner--top-end,
+.tintora-fab-corner--top-start {
+    inset-block-start: var(--tintora-fab-offset, 24px);
+}
+.tintora-fab-corner--bottom-end,
+.tintora-fab-corner--top-end {
+    inset-inline-end: var(--tintora-fab-offset, 24px);
+}
+.tintora-fab-corner--bottom-start,
+.tintora-fab-corner--top-start {
+    inset-inline-start: var(--tintora-fab-offset, 24px);
+}

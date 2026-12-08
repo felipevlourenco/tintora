@@ -32,6 +32,7 @@ export { Combobox, type ComboboxProps } from './Combobox/Combobox';
 export { Dot } from './Dot/Dot';
 export { Drawer, type DrawerProps } from './Drawer/Drawer';
 export { EmptyState, type EmptyStateProps } from './EmptyState/EmptyState';
+export { Fab, type FabPosition, type FabProps } from './Fab/Fab';
 export { IconButton } from './IconButton/IconButton';
 export { Link, type LinkProps } from './Link/Link';
 export { MediaCard, type MediaCardProps } from './MediaCard/MediaCard';
@@ -64,6 +65,11 @@ export { Select, type SelectProps } from './Select/Select';
 export { SettingsRow, type SettingsRowProps } from './SettingsRow/SettingsRow';
 export { Skeleton, type SkeletonProps } from './Skeleton/Skeleton';
 export { Slider, type SliderProps } from './Slider/Slider';
+export { SpeedDial, type SpeedDialProps } from './SpeedDial/SpeedDial';
+export {
+    SpeedDialItem,
+    type SpeedDialItemProps,
+} from './SpeedDial/SpeedDialItem';
 export { Spinner } from './Spinner/Spinner';
 export {
     Stepper,
