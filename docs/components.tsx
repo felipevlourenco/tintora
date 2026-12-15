@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { DateInput } from '../src/DateInput/DateInput';
 import {
     constants,
     lightThemed,
@@ -449,5 +450,23 @@ export function Elevation() {
             <Shadows theme="dark" />
             <Shadows theme="light" />
         </>
+    );
+}
+
+export function DateInputExamples() {
+    return (
+        <div style={grid(240)}>
+            {(['light', 'dark'] as const).map((theme) => (
+                <ThemeScope key={theme} theme={theme}>
+                    <DateInput
+                        label="Payment deadline"
+                        hint="Select the invoice due date."
+                        defaultValue="2027-03-11"
+                        today="2027-03-15"
+                        clearable
+                    />
+                </ThemeScope>
+            ))}
+        </div>
     );
 }
