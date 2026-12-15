@@ -7,6 +7,10 @@ export {
     type AccordionProps,
 } from './Accordion/Accordion';
 export { Alert, type AlertProps } from './Alert/Alert';
+export {
+    AttachmentIndicator,
+    type AttachmentIndicatorProps,
+} from './AttachmentIndicator/AttachmentIndicator';
 export { Avatar } from './Avatar/Avatar';
 export {
     BottomSheet,

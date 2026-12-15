@@ -1,0 +1,74 @@
+/* One chip in two forms: a bordered, rounded box with the paperclip and the
+   count. Medium is the default; small is the compact one for a table row. */
+.tintora-attachment-indicator {
+    --tintora-attachment-height: 40px;
+    --tintora-attachment-padding-x: 8px;
+    --tintora-attachment-gap: 2px; /* the upright clip has air at its sides already */
+    --tintora-attachment-radius: 8px;
+    --tintora-attachment-font-size: 14px;
+    font-variant-numeric: tabular-nums; /* the digits keep one width as the count changes */
+}
+/* Small: its layout box is cut to one line of text by the negative margin, so
+   a row with an indicator is no taller than a row without. */
+.tintora-attachment-indicator--small {
+    --tintora-attachment-height: 24px;
+    --tintora-attachment-padding-x: 6px;
+    --tintora-attachment-radius: 6px;
+    --tintora-attachment-font-size: 12px;
+    vertical-align: top; /* on the baseline or the middle it would stretch the line */
+    margin-block: calc((1rem - var(--tintora-attachment-height)) / 2);
+}
+
+/* Static: the same chip, with nothing to press. */
+.tintora-attachment-indicator--static {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--tintora-attachment-gap);
+    box-sizing: border-box;
+    height: var(--tintora-attachment-height);
+    min-width: var(
+        --tintora-attachment-height
+    ); /* the icon alone is a square */
+    padding-inline: var(--tintora-attachment-padding-x);
+    border: 1px solid var(--tintora-line);
+    border-radius: var(--tintora-attachment-radius);
+    font-family: inherit;
+    font-size: var(--tintora-attachment-font-size);
+    font-weight: var(--tintora-font-weight-regular);
+    line-height: var(--tintora-line-height-tight);
+    color: var(--tintora-text);
+    white-space: nowrap;
+}
+.tintora-attachment-indicator__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+.tintora-attachment-indicator--disabled {
+    opacity: var(--tintora-opacity-disabled);
+}
+
+/* Interactive: a Button wearing the chip. The doubled selector beats Button's
+   size and leading-icon classes whatever the stylesheet order. */
+.tintora-button.tintora-attachment-indicator {
+    --tintora-button-height: var(--tintora-attachment-height);
+    --tintora-button-border-radius: var(--tintora-attachment-radius);
+    --tintora-button-font-size: var(--tintora-attachment-font-size);
+    --tintora-button-font-weight: var(--tintora-font-weight-regular);
+    position: relative;
+    gap: var(--tintora-attachment-gap);
+    min-width: var(--tintora-attachment-height);
+    padding-inline: var(
+        --tintora-attachment-padding-x
+    ); /* even on both sides, icon or not */
+}
+.tintora-button--outline.tintora-attachment-indicator {
+    --tintora-button-border: 1px solid var(--tintora-line); /* Button's own outline is the strong line */
+}
+/* Neither size reaches the 44px a finger needs: this invisible layer grows the
+   target without growing the box or the row. */
+.tintora-button.tintora-attachment-indicator::after {
+    content: '';
+    position: absolute;
+    inset-block: calc((44px - var(--tintora-button-height)) / -2);
+    inset-inline: -4px;
+}
