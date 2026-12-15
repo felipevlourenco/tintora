@@ -1,0 +1,97 @@
+.tintora-file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.tintora-file-list__heading {
+    margin: 0;
+    font: var(--tintora-font-heading);
+    color: var(--tintora-text);
+}
+.tintora-file-list__items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tintora-file-item {
+    position: relative; /* anchors the visually hidden status */
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    padding: 8px 0;
+}
+.tintora-file-item__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--tintora-text-muted);
+}
+.tintora-file-item__icon svg {
+    width: 28px;
+    height: 28px;
+}
+.tintora-file-item--error .tintora-file-item__icon {
+    color: var(--tintora-text-error);
+}
+
+/* min-width: 0 lets a flex child shrink below its text, so the name can be cut. */
+.tintora-file-item__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+.tintora-file-item__name {
+    overflow: hidden;
+    font: var(--tintora-font-subtitle);
+    color: var(--tintora-text);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.tintora-file-item__meta,
+.tintora-file-item__status {
+    font: var(--tintora-font-body);
+    color: var(--tintora-text-muted);
+    overflow-wrap: anywhere;
+}
+.tintora-file-item__status--error {
+    color: var(--tintora-text-error);
+}
+
+.tintora-file-item__actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+}
+
+/* Read by assistive tech only. */
+.tintora-file-item__announce {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Compact: tighter rows, smaller type, 32px icon buttons. */
+.tintora-file-item--compact {
+    gap: 12px;
+    padding: 4px 0;
+}
+.tintora-file-item--compact .tintora-file-item__icon svg {
+    width: 22px;
+    height: 22px;
+}
+.tintora-file-item--compact .tintora-file-item__name {
+    font: var(--tintora-font-label);
+}
+.tintora-file-item--compact .tintora-icon-button.tintora-icon-button--nav {
+    --tintora-button-height: 32px;
+    --tintora-icon-button-icon-size: 16px;
+}

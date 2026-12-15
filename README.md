@@ -186,6 +186,8 @@ Every component has a story with all its variants in the [Storybook](https://fel
 | `Table`             | Styles native table markup, with a scroll box, density and aligned numbers.                    |
 | `Accordion`         | Sections that open and close (`AccordionItem`), on native `<details>`.                         |
 | `EmptyState`        | An icon, a title, a line of text and an action for a list with nothing in it.                  |
+| `FileItem`          | One file: icon, name, size, upload status and the actions that fit. Controlled.                |
+| `FileList`          | A list of `FileItem`s with a heading, an empty slot and a compact mode.                        |
 
 ### Feedback
 
