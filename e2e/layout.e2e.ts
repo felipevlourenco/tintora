@@ -326,6 +326,84 @@ test.describe('FilePreview', () => {
     });
 });
 
+test.describe('AttachmentIndicator', () => {
+    test('is a 44px touch target without making its table row taller', async ({
+        page,
+    }) => {
+        await open(page, 'components-attachmentindicator--in-table');
+        const buttons = page.locator(
+            '.tintora-button.tintora-attachment-indicator',
+        );
+        const first = buttons.first();
+        const hit = await first.evaluate((el) => {
+            const after = getComputedStyle(el, '::after');
+            return {
+                top: parseFloat(after.top),
+                bottom: parseFloat(after.bottom),
+                height: el.getBoundingClientRect().height,
+            };
+        });
+        expect(hit.height).toBe(24);
+        expect(hit.height - hit.top - hit.bottom).toBeGreaterThanOrEqual(44);
+        // Rows with and without a button are the same height.
+        const rows = await page
+            .locator('#storybook-root tbody tr')
+            .evaluateAll((els) =>
+                els.map((el) => Math.round(el.getBoundingClientRect().height)),
+            );
+        expect(Math.max(...rows) - Math.min(...rows)).toBeLessThanOrEqual(1);
+    });
+
+    test('the button and the static form are the same chip, 40px or 24px', async ({
+        page,
+    }) => {
+        await open(page, 'components-attachmentindicator--sizes');
+        const sizes = await page
+            .locator('#storybook-root .tintora-attachment-indicator')
+            .evaluateAll((els) =>
+                els.map((el) => {
+                    const { width, height } = el.getBoundingClientRect();
+                    return [el.tagName, width, height];
+                }),
+            );
+        // Stories: medium button, small button, medium static, small static.
+        expect(sizes.map(([, , h]) => h)).toEqual([40, 24, 40, 24]);
+        expect(sizes[0][1]).toBe(sizes[2][1]);
+        expect(sizes[1][1]).toBe(sizes[3][1]);
+    });
+
+    test('the count changing from one digit to two does not move the icon', async ({
+        page,
+    }) => {
+        await open(page, 'components-attachmentindicator--interactive');
+        const icon = page.locator(
+            '.tintora-attachment-indicator .tintora-button__icon',
+        );
+        const before = await rect(icon);
+        await page.locator('.tintora-attachment-indicator').evaluate((el) => {
+            el.lastChild!.textContent = '33';
+        });
+        const after = await rect(icon);
+        expect(after.left).toBe(before.left);
+    });
+
+    test('is the Popover trigger, opens the panel under itself and gets focus back on Esc', async ({
+        page,
+    }) => {
+        await open(page, 'components-attachmentindicator--with-popover');
+        const trigger = page.getByRole('button', { name: '3 attachments' });
+        await trigger.click();
+        const panel = page.getByRole('dialog', { name: 'Attachments' });
+        await expect(panel).toBeVisible();
+        await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+        const [t, p] = await Promise.all([rect(trigger), rect(panel)]);
+        expect(p.top).toBeGreaterThanOrEqual(t.bottom);
+        await page.keyboard.press('Escape');
+        await expect(panel).toHaveCount(0);
+        await expect(trigger).toBeFocused();
+    });
+});
+
 test.describe('MediaCard', () => {
     test('cards in a grid share a row instead of collapsing to one column', async ({
         page,

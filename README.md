@@ -172,22 +172,23 @@ Every component has a story with all its variants in the [Storybook](https://fel
 
 ### Display
 
-| Component           | What it is                                                                                     |
-| ------------------- | ---------------------------------------------------------------------------------------------- |
-| `Avatar`            | An image with an initials fallback.                                                            |
-| `Card`              | A surface or list-row card, and a selectable variant (`SelectableCard`).                       |
-| `MediaCard`         | A card of slots: media, badge, action, title, meta and footer. The title link covers the card. |
-| `MediaCardSkeleton` | A shimmering placeholder with a `MediaCard`'s layout, for loading grids.                       |
-| `MediaCarousel`     | A picture with floating arrows and a strip of thumbnails (hidden on small screens).            |
-| `Tag`               | A small label in `neutral`, `success`, `accent` or `card`.                                     |
-| `Dot`               | An unread, read or section-tick marker.                                                        |
-| `Rating`            | A read-only star rating, with fractions and an optional count.                                 |
-| `Price`             | A formatted price, with the original struck through when on sale.                              |
-| `Table`             | Styles native table markup, with a scroll box, density and aligned numbers.                    |
-| `Accordion`         | Sections that open and close (`AccordionItem`), on native `<details>`.                         |
-| `EmptyState`        | An icon, a title, a line of text and an action for a list with nothing in it.                  |
-| `FileItem`          | One file: icon, name, size, upload status and the actions that fit. Controlled.                |
-| `FileList`          | A list of `FileItem`s with a heading, an empty slot and a compact mode.                        |
+| Component             | What it is                                                                                     |
+| --------------------- | ---------------------------------------------------------------------------------------------- |
+| `Avatar`              | An image with an initials fallback.                                                            |
+| `Card`                | A surface or list-row card, and a selectable variant (`SelectableCard`).                       |
+| `MediaCard`           | A card of slots: media, badge, action, title, meta and footer. The title link covers the card. |
+| `MediaCardSkeleton`   | A shimmering placeholder with a `MediaCard`'s layout, for loading grids.                       |
+| `MediaCarousel`       | A picture with floating arrows and a strip of thumbnails (hidden on small screens).            |
+| `Tag`                 | A small label in `neutral`, `success`, `accent` or `card`.                                     |
+| `AttachmentIndicator` | A paperclip and a count, static or a button (and a `Popover` trigger). Zero is hidden.         |
+| `Dot`                 | An unread, read or section-tick marker.                                                        |
+| `Rating`              | A read-only star rating, with fractions and an optional count.                                 |
+| `Price`               | A formatted price, with the original struck through when on sale.                              |
+| `Table`               | Styles native table markup, with a scroll box, density and aligned numbers.                    |
+| `Accordion`           | Sections that open and close (`AccordionItem`), on native `<details>`.                         |
+| `EmptyState`          | An icon, a title, a line of text and an action for a list with nothing in it.                  |
+| `FileItem`            | One file: icon, name, size, upload status and the actions that fit. Controlled.                |
+| `FileList`            | A list of `FileItem`s with a heading, an empty slot and a compact mode.                        |
 
 ### Feedback
 
