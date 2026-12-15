@@ -1,0 +1,104 @@
+/* Like Textarea, a file field fills its container. */
+.tintora-textfield.tintora-fileupload {
+    display: flex;
+    width: 100%;
+}
+
+.tintora-fileupload__body {
+    position: relative; /* anchors the visually hidden input */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+/* The real input stays focusable and in the tab order; the browse button is
+   its label and shows the focus. Hidden by clipping, not display: none.
+   `~`, not `+`: the zone's icon and text sit between the two. */
+.tintora-fileupload__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+.tintora-fileupload__input:focus-visible ~ .tintora-button {
+    outline: 2px solid var(--tintora-focus);
+}
+
+/* The zone is a column: icon, title, "or", button, then the description. */
+.tintora-fileupload__zone {
+    box-sizing: border-box;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 4px;
+    padding: 32px 24px;
+    border: 1px dashed var(--tintora-line-strong);
+    border-radius: var(--tintora-radius-card);
+    text-align: center;
+}
+.tintora-fileupload__icon {
+    flex-shrink: 0;
+    margin-bottom: 12px;
+    color: var(--tintora-text-muted);
+}
+.tintora-fileupload__title {
+    font: var(--tintora-font-heading);
+    color: var(--tintora-text);
+}
+.tintora-fileupload__or {
+    font: var(--tintora-font-body);
+    color: var(--tintora-text-muted);
+}
+.tintora-fileupload__zone .tintora-button {
+    margin-block: 12px;
+}
+.tintora-fileupload__title,
+.tintora-fileupload__or {
+    overflow-wrap: anywhere;
+}
+
+/* Not colour alone: the dashes close up as well. */
+.tintora-fileupload__zone--active {
+    border-style: solid;
+    border-color: var(--tintora-focus);
+    background-color: var(--tintora-fill-subtle);
+}
+.tintora-fileupload__zone--active .tintora-fileupload__icon {
+    color: var(--tintora-focus);
+}
+.tintora-fileupload__zone--error {
+    border-color: var(--tintora-text-error);
+}
+.tintora-fileupload.tintora-textfield--disabled .tintora-fileupload__zone {
+    cursor: not-allowed;
+}
+/* The field is dimmed as a whole; the button must not dim again on top. */
+.tintora-fileupload.tintora-textfield--disabled .tintora-button {
+    opacity: 1;
+}
+
+/* File names can be long and have no spaces. */
+.tintora-fileupload .tintora-textfield__hint {
+    overflow-wrap: anywhere;
+}
+.tintora-fileupload__feedback {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+/* Must stay in the accessibility tree to announce its first message, so not
+   display: none. Out of flow, it takes no room and adds no gap. */
+.tintora-fileupload__feedback:empty {
+    position: absolute;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .tintora-fileupload__zone {
+        transition:
+            border-color var(--tintora-duration-fast),
+            background-color var(--tintora-duration-fast);
+    }
+}

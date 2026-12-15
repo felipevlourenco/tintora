@@ -33,6 +33,12 @@ export { Dot } from './Dot/Dot';
 export { Drawer, type DrawerProps } from './Drawer/Drawer';
 export { EmptyState, type EmptyStateProps } from './EmptyState/EmptyState';
 export { Fab, type FabPosition, type FabProps } from './Fab/Fab';
+export {
+    FileUpload,
+    type FileRejection,
+    type FileRejectionReason,
+    type FileUploadProps,
+} from './FileUpload/FileUpload';
 export { IconButton } from './IconButton/IconButton';
 export { Link, type LinkProps } from './Link/Link';
 export { MediaCard, type MediaCardProps } from './MediaCard/MediaCard';

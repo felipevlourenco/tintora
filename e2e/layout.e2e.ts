@@ -81,6 +81,105 @@ test.describe('Textarea', () => {
     });
 });
 
+test.describe('FileUpload', () => {
+    test('long file names wrap instead of pushing the field past a phone screen', async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width: 320, height: 700 });
+        await open(page, 'components-fileupload--invalid');
+        // The story drops its files after the first paint.
+        await page
+            .locator('.tintora-fileupload__feedback > span')
+            .first()
+            .waitFor();
+        const overflow = await page.evaluate(
+            () => document.documentElement.scrollWidth - window.innerWidth,
+        );
+        expect(overflow).toBeLessThanOrEqual(0);
+        const [zone, button] = await Promise.all([
+            rect(page.locator('.tintora-fileupload__zone')),
+            rect(page.locator('.tintora-fileupload__zone .tintora-button')),
+        ]);
+        expect(button.left).toBeGreaterThanOrEqual(zone.left);
+        expect(button.right).toBeLessThanOrEqual(zone.right);
+    });
+
+    test('the zone stacks icon, title, "or" line, button and description, centred', async ({
+        page,
+    }) => {
+        await open(page, 'components-fileupload--default');
+        const parts = await Promise.all(
+            [
+                '.tintora-fileupload__icon',
+                '.tintora-fileupload__title',
+                '.tintora-fileupload__or',
+                '.tintora-button',
+                '.tintora-fileupload__description',
+            ].map((selector) =>
+                rect(page.locator(`.tintora-fileupload__zone ${selector}`)),
+            ),
+        );
+        const zone = await rect(page.locator('.tintora-fileupload__zone'));
+        parts
+            .slice(1)
+            .forEach((part, i) =>
+                expect(part.top).toBeGreaterThanOrEqual(parts[i].bottom - 1),
+            );
+        for (const part of parts)
+            expect(part.left + part.width / 2).toBeCloseTo(
+                zone.left + zone.width / 2,
+                0,
+            );
+    });
+
+    test('the browse button shows the keyboard focus that the hidden input has', async ({
+        page,
+    }) => {
+        await open(page, 'components-fileupload--single-pdf');
+        await page.keyboard.press('Tab');
+        await expect(page.locator('.tintora-fileupload__input')).toBeFocused();
+        const outline = await page
+            .locator('.tintora-fileupload__zone .tintora-button')
+            .evaluate((el) => {
+                const { outlineStyle, outlineWidth } = getComputedStyle(el);
+                return { outlineStyle, outlineWidth };
+            });
+        expect(outline.outlineStyle).toBe('solid');
+        expect(outline.outlineWidth).toBe('2px');
+    });
+
+    test('a file dragged over the zone closes up its dashes, not just its colour', async ({
+        page,
+    }) => {
+        await open(page, 'components-fileupload--drag-active');
+        const zone = page.locator('.tintora-fileupload__zone');
+        await expect(zone).toHaveClass(/--active/);
+        await expect(zone).toHaveCSS('border-top-style', 'solid');
+        await open(page, 'components-fileupload--single-pdf');
+        await expect(page.locator('.tintora-fileupload__zone')).toHaveCSS(
+            'border-top-style',
+            'dashed',
+        );
+    });
+
+    test('the input is out of the form it sits in, so the form can still submit', async ({
+        page,
+    }) => {
+        await open(page, 'components-fileupload--with-error');
+        const owned = await page.evaluate(() => {
+            const input = document.querySelector<HTMLInputElement>(
+                '.tintora-fileupload__input',
+            )!;
+            const field = input.closest('.tintora-fileupload')!;
+            const form = document.createElement('form');
+            field.before(form);
+            form.append(field);
+            return { form: input.form, valid: form.checkValidity() };
+        });
+        expect(owned).toEqual({ form: null, valid: true });
+    });
+});
+
 test.describe('MediaCard', () => {
     test('cards in a grid share a row instead of collapsing to one column', async ({
         page,
