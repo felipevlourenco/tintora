@@ -11,6 +11,7 @@ import {
     type MouseEvent,
     type ReactElement,
     type ReactNode,
+    type RefObject,
 } from 'react';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { useOutsidePress } from '../hooks/useOutsidePress';
@@ -54,6 +55,10 @@ export interface PopoverProps {
      */
     size?: 'md' | 'sm';
     className?: string;
+    /** Anchor the panel to a larger control containing the trigger. */
+    anchorRef?: RefObject<HTMLElement | null>;
+    /** Keep a scrollable panel within the viewport when neither side fits. */
+    keepInViewport?: boolean;
 }
 
 const FOCUSABLE = [
@@ -75,6 +80,8 @@ export function Popover({
     size = 'md',
     placement = 'bottom',
     className,
+    anchorRef,
+    keepInViewport,
 }: PopoverProps) {
     const id = useId();
     const rootRef = useRef<HTMLSpanElement>(null);
@@ -100,21 +107,37 @@ export function Popover({
         panelRef,
         () => {
             const panel = panelRef.current;
-            const trigger = rootRef.current?.firstElementChild;
+            const trigger =
+                anchorRef?.current ?? rootRef.current?.firstElementChild;
 
             if (!panel || !trigger) {
                 return null;
             }
 
-            return getPosition(
+            const position = getPosition(
                 trigger.getBoundingClientRect(),
                 { width: panel.offsetWidth, height: panel.offsetHeight },
                 placement,
                 undefined,
-                { gap: 12 },
+                {
+                    gap: anchorRef ? 6 : 12,
+                    align: anchorRef
+                        ? getComputedStyle(trigger).direction === 'rtl'
+                            ? 'end'
+                            : 'start'
+                        : 'center',
+                },
             );
+            if (keepInViewport) {
+                position.top = Math.min(
+                    Math.max(8, position.top),
+                    Math.max(8, window.innerHeight - panel.offsetHeight - 8),
+                );
+            }
+            return position;
         },
-        [placement, title, children],
+        [placement, title, children, keepInViewport],
+        anchorRef,
     );
 
     const style: CSSProperties & { '--tintora-popover-arrow-offset'?: string } =

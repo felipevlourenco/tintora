@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DateInputExamples } from './components';
+
+<Meta title="Guides/DateInput" />
+
+# DateInput
+
+Use DateInput for one calendar date, such as a transaction date or an invoice deadline.
+
+<DateInputExamples />
+
+```tsx
+<DateInput
+    label="Payment deadline"
+    name="dueDate"
+    defaultValue="2027-03-11"
+    min="2027-01-01"
+    locale="nl-NL"
+    format="DD/MM/YYYY"
+    clearable
+/>
+```
+
+## Values and constraints
+
+`DateValue` is a Gregorian `YYYY-MM-DD` string for years 0001–9999. Use `null` for an empty field. `value` with `onChange` lets the parent control the committed date. Use `defaultValue` for an uncontrolled input. A new controlled value replaces the current draft. The component commits valid changes on blur, Enter, successful form submission or calendar selection.
+
+`min` and `max` are inclusive. `isDateDisabled` takes an ISO date and returns whether that date is unavailable. Use a pure, inexpensive predicate and provide bounds when the domain has a limited range. The picker may check dates beyond the visible month to find the nearest available day. Malformed ISO props and inverted bounds throw a `RangeError`. A committed date that falls outside updated constraints stays visible with an error so the user can correct it.
+
+`clearable` adds Clear to the calendar footer for optional dates. Today uses the user's local calendar date. Pass `today` to supply a specific date in previews or tests. The forwarded ref points to the editable input.
+
+## Locale and typing
+
+The default locale is `en-GB`. In `format="locale"`, Intl provides the Gregorian field order, separators, and decimal digits. The editor expects two digits each for day and month and four for year. It accepts ASCII digits and the current locale's single-code-point decimal digits, ignores directional marks and trims outer whitespace. For example, Arabic-Indic digits work with `ar-EG`. Explicit formats (`DD/MM/YYYY`, `MM/DD/YYYY`, `YYYY-MM-DD`) use ASCII digits and the shown separators. Touch devices use the text keyboard to keep date separators available.
+
+The calendar uses locale week data when the browser provides it. The fallback is Sunday for the US, Canada and Brazil, and Monday elsewhere. Pass `weekStartsOn` to override it, with `0` for Sunday. Built-in control and validation text is available in English, Dutch and Portuguese. Other locales use English control text unless you supply `labels`. Intl still localizes month, weekday and date names.
+
+## Forms
+
+The editable field handles native constraint validation. The hidden input uses `name` and contributes a canonical ISO string. An optional empty field contributes an empty string. Disabled fields are omitted. Read-only fields contribute their committed value. The `error` prop supplies a visual message and accessible invalid state independently of native validation.
+
+Use a submit button, Enter or `form.requestSubmit()` to validate and submit. `new FormData(form)` reads a valid draft as ISO, or an empty string for an invalid draft, without committing it or running validation. `form.submit()` bypasses browser validation and submit handlers. Use `requestSubmit()` when submitting programmatically. A form reset restores an uncontrolled input's `defaultValue` and clears its draft. Reset a controlled input by updating `value` in the parent.
+
+## Keyboard
+
+The calendar button opens a popover on desktop and a modal on narrow screens and touch devices. Arrow keys move by day or week. Home and End move within the week. Page Up and Page Down move by month, and holding Shift moves by year. Enter or Space selects the focused available day. Escape closes the calendar. In the text field, Escape restores the committed date.

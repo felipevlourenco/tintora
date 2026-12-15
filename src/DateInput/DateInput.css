@@ -1,0 +1,275 @@
+.tintora-date-input {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+}
+
+.tintora-date-input .tintora-date-input__field {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    padding-inline: var(--tintora-textfield-padding-x) 2px;
+}
+
+.tintora-date-input__field:not([data-disabled]):hover {
+    border-color: var(--tintora-border-field-hover);
+}
+
+.tintora-date-input__field:is(:focus-within, [data-open]) {
+    border-color: var(--tintora-focus);
+    box-shadow: var(--tintora-shadow-focus-ring);
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+}
+
+.tintora-date-input .tintora-date-input__field[aria-invalid='true'] {
+    border-color: var(--tintora-text-error);
+}
+
+.tintora-date-input__input {
+    appearance: none;
+    flex: 1;
+    align-self: stretch;
+    inline-size: min(9rem, 50vw);
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+}
+
+.tintora-date-input__input::placeholder {
+    color: var(--tintora-text-muted);
+    opacity: 1;
+}
+
+.tintora-date-input__input:disabled {
+    color: inherit;
+    cursor: not-allowed;
+}
+
+.tintora-date-input .tintora-date-input__trigger {
+    --tintora-button-height: calc(var(--tintora-textfield-height) - 6px);
+    --tintora-button-fg: var(--tintora-text);
+    --tintora-button-border-radius: calc(var(--tintora-textfield-radius) - 3px);
+    --tintora-icon-button-icon-size: 18px;
+}
+
+.tintora-date-input__format {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.tintora-popover.tintora-date-input__popover {
+    inline-size: min(22.5rem, calc(100vw - 16px));
+    max-block-size: calc(100dvh - 16px);
+    padding: 12px;
+    overflow: auto;
+}
+
+.tintora-date-input__popover::before {
+    display: none;
+}
+
+.tintora-modal.tintora-date-input__modal {
+    inline-size: min(100%, 28rem);
+    max-block-size: 100dvh;
+    padding-block: max(12px, env(safe-area-inset-top))
+        max(12px, env(safe-area-inset-bottom));
+    padding-left: max(5px, env(safe-area-inset-left));
+    padding-right: max(5px, env(safe-area-inset-right));
+    border-radius: var(--tintora-radius-22);
+    gap: 8px;
+}
+
+.tintora-date-input__modal .tintora-modal__title {
+    padding-block: 12px;
+    padding-inline: 8px 54px;
+}
+
+.tintora-date-input__modal .tintora-modal__close {
+    inset: auto;
+    inset-block-start: max(12px, env(safe-area-inset-top));
+    inset-inline-end: 8px;
+}
+
+.tintora-date-calendar {
+    font: var(--tintora-font-body);
+    color: var(--tintora-text);
+    min-inline-size: 0;
+}
+
+.tintora-date-calendar__header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px;
+    margin-block-end: 4px;
+}
+
+.tintora-date-calendar__header h2 {
+    margin: 0;
+    min-inline-size: 0;
+    text-align: center;
+}
+
+.tintora-date-calendar .tintora-date-calendar__heading {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    block-size: auto;
+    min-block-size: 44px;
+    padding-inline: 4px;
+    font: var(--tintora-font-heading);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.tintora-date-calendar__direction:dir(rtl) {
+    transform: scaleX(-1);
+}
+
+.tintora-date-calendar__grid {
+    inline-size: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.tintora-date-calendar__grid th {
+    block-size: 28px;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--tintora-text-muted);
+    font: var(--tintora-font-caption);
+}
+
+.tintora-date-calendar__grid td {
+    block-size: 44px;
+    padding: 0;
+    text-align: center;
+}
+
+.tintora-date-calendar__day {
+    position: relative;
+    inline-size: min(100%, 44px);
+    block-size: 44px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--tintora-radius-pill);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.tintora-date-calendar__day--adjacent {
+    color: var(--tintora-text-muted);
+}
+
+.tintora-date-calendar__day[aria-current='date'] {
+    border-color: var(--tintora-focus);
+}
+
+.tintora-date-calendar__day:not([aria-disabled='true']):hover {
+    background: var(--tintora-fill-subtle-hover);
+}
+
+.tintora-date-calendar__day:not([aria-disabled='true']):active {
+    background: var(--tintora-fill-subtle-pressed);
+}
+
+.tintora-date-calendar__grid
+    [aria-selected='true']
+    .tintora-date-calendar__day {
+    background: var(--tintora-color-accent);
+    color: var(--tintora-color-on-accent);
+    font-weight: var(--tintora-font-weight-bold);
+}
+
+.tintora-date-calendar__day[aria-disabled='true'] {
+    opacity: var(--tintora-opacity-disabled);
+    cursor: not-allowed;
+}
+
+.tintora-date-calendar__day:focus-visible {
+    outline: 2px solid var(--tintora-focus);
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 4px var(--tintora-surface-popover);
+}
+
+.tintora-date-calendar__empty {
+    margin-block: 4px;
+    text-align: center;
+    color: var(--tintora-text-muted);
+}
+
+.tintora-date-calendar__chooser {
+    display: grid;
+    gap: 12px;
+    padding: 8px;
+}
+
+.tintora-date-calendar__chooser :is(input, select) {
+    inline-size: 100%;
+    min-inline-size: 0;
+}
+
+.tintora-date-calendar__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 4px;
+    border-block-start: 1px solid var(--tintora-line);
+    margin-block-start: 12px;
+    padding-block-start: 8px;
+}
+
+.tintora-date-calendar__footer button {
+    max-inline-size: 100%;
+    block-size: auto;
+    min-block-size: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+@media (pointer: coarse), (max-width: 480px) {
+    .tintora-date-input__input {
+        /* Prevent focus zoom on touch browsers. */
+        font-size: max(1rem, var(--tintora-textfield-font-size));
+    }
+}
+
+@media (forced-colors: active) {
+    .tintora-date-calendar__grid
+        [aria-selected='true']
+        .tintora-date-calendar__day {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+    }
+
+    .tintora-date-calendar__day[aria-current='date'] {
+        border-color: Highlight;
+    }
+
+    .tintora-date-calendar__day:focus-visible {
+        outline-color: CanvasText;
+        outline-offset: 0;
+    }
+
+    .tintora-date-calendar__day[aria-disabled='true'] {
+        color: GrayText;
+        opacity: 1;
+    }
+}

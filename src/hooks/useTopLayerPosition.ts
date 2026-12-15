@@ -11,8 +11,8 @@ import {
  * popup, so it runs once the popup is in the DOM, again when `deps` change,
  * and whenever the page scrolls or resizes, because the popup is fixed to the
  * viewport. It also follows size changes that move things without a scroll or
- * a window resize: the popup's own content, the trigger (inside the popup's
- * parent) and the page itself, as when a web font swaps in. The result is
+ * a window resize: the popup's own content, its anchor (or parent) and the
+ * page itself, as when a web font swaps in. The result is
  * `null` while closed.
  *
  * ponytail: a ResizeObserver reports sizes, not positions, so a trigger that
@@ -23,6 +23,7 @@ export function useTopLayerPosition<T>(
     popupRef: RefObject<HTMLElement | null>,
     place: () => T | null,
     deps: DependencyList,
+    anchorRef?: RefObject<HTMLElement | null>,
 ): T | null {
     const [position, setPosition] = useState<T | null>(null);
 
@@ -46,7 +47,11 @@ export function useTopLayerPosition<T>(
             typeof ResizeObserver === 'undefined'
                 ? null
                 : new ResizeObserver(update);
-        for (const el of [popup, popup.parentElement, document.documentElement])
+        for (const el of [
+            popup,
+            anchorRef?.current ?? popup.parentElement,
+            document.documentElement,
+        ])
             if (el) observer?.observe(el);
         return () => {
             observer?.disconnect();
@@ -55,7 +60,7 @@ export function useTopLayerPosition<T>(
         };
         // `place` is a fresh closure each render; `deps` says when it matters.
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [open, popupRef, ...deps]);
+    }, [open, popupRef, anchorRef, ...deps]);
 
     return position;
 }

@@ -156,7 +156,8 @@ Every component has a story with all its variants in the [Storybook](https://fel
 
 | Component       | What it is                                                                                    |
 | --------------- | --------------------------------------------------------------------------------------------- |
-| `TextField`     | A labelled input with hint, error and a `*` when `required`. `type="date"` for a date picker. |
+| `TextField`     | A labelled input with hint, error and a `*` when `required`. |
+| `DateInput`     | An editable, localized date field with a custom calendar and ISO form values. [DateInput guide](https://felipevlourenco.github.io/tintora/?path=/docs/guides-dateinput--docs). |
 | `Combobox`      | A `Select` you type into: the list narrows to what matches. `required` adds a `*`.            |
 | `SearchInput`   | A search field with a search icon and a required `aria-label`.                                |
 | `Select`        | A select with a listbox popup that can submit with a form.                                    |

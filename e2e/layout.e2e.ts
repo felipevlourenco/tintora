@@ -719,3 +719,137 @@ test.describe('SpeedDial', () => {
         }
     });
 });
+
+test.describe('DateInput', () => {
+    const trigger = (page: Page) =>
+        page.getByRole('button', { name: 'Open calendar' });
+
+    test('anchors below the field and clamps against the desktop viewport', async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width: 800, height: 900 });
+        await open(page, 'components-dateinput--filled');
+        const field = page.locator('.tintora-date-input');
+        await field.evaluate((el) =>
+            Object.assign((el as HTMLElement).style, {
+                position: 'fixed',
+                top: '16px',
+                left: '16px',
+            }),
+        );
+        await trigger(page).click();
+        const dialog = page.getByRole('dialog', { name: 'Choose a date' });
+        await expect(dialog).toHaveClass(/tintora-popover--bottom/);
+        expect((await rect(dialog)).top).toBeGreaterThan(
+            (await rect(field)).bottom,
+        );
+        expect((await rect(dialog)).left).toBeCloseTo((await rect(field)).left);
+        await page.keyboard.press('Escape');
+        await field.evaluate((el) =>
+            Object.assign((el as HTMLElement).style, {
+                top: 'auto',
+                bottom: '16px',
+                left: 'auto',
+                right: '16px',
+            }),
+        );
+        await trigger(page).click();
+        await expect(dialog).toHaveClass(/tintora-popover--top/);
+        expect((await rect(dialog)).bottom).toBeLessThan(
+            (await rect(field)).top,
+        );
+        expect((await rect(dialog)).right).toBeLessThanOrEqual(792);
+    });
+
+    test('opens inside a clipping ancestor and dismisses before the parent modal', async ({
+        page,
+    }) => {
+        await open(page, 'components-dateinput--nested-modal');
+        await page.getByRole('button', { name: 'Edit invoice' }).click();
+        await trigger(page).click();
+        const popup = page.getByRole('dialog', { name: 'Choose a date' });
+        await expect(popup).toBeVisible();
+        const selected = popup.getByRole('button', { name: /11 March 2027/ });
+        await expect(selected).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(popup).toBeHidden();
+        await expect(
+            page.getByRole('dialog', { name: 'Edit invoice' }),
+        ).toBeVisible();
+        await expect(trigger(page)).toBeFocused();
+        await trigger(page).click();
+        await popup.getByRole('button', { name: /12 March 2027/ }).click();
+        await expect(
+            page.getByRole('textbox', { name: 'Payment deadline' }),
+        ).toHaveValue('12/03/2027');
+    });
+
+    for (const zoom of [100, 200]) {
+        test(`reflows at 320px with ${zoom}% text zoom and keeps keyboard focus in the modal`, async ({
+            page,
+        }) => {
+            await page.setViewportSize({ width: 320, height: 540 });
+            await open(page, 'components-dateinput--filled');
+            await page.evaluate((percent) => {
+                document.documentElement.style.fontSize = `${percent}%`;
+            }, zoom);
+            await trigger(page).click();
+            const dialog = page.getByRole('dialog', { name: 'Choose a date' });
+            await expect(dialog).toBeVisible();
+            await expect(page.locator('dialog:modal')).toHaveCount(1);
+            const grid = dialog.getByRole('grid');
+            const calendar = await rect(grid);
+            const viewport = await rect(dialog);
+            expect(calendar.left).toBeGreaterThanOrEqual(0);
+            expect(calendar.right).toBeLessThanOrEqual(320);
+            expect(viewport.left).toBeGreaterThanOrEqual(0);
+            expect(viewport.right).toBeLessThanOrEqual(320);
+            expect(
+                await page.evaluate(() => document.documentElement.scrollWidth),
+            ).toBe(320);
+            const selected = dialog.getByRole('button', {
+                name: /11 March 2027/,
+            });
+            await expect(selected).toBeFocused();
+            expect((await rect(selected)).width).toBeGreaterThanOrEqual(43);
+            for (let i = 0; i < 10; i++) {
+                await page.keyboard.press('Tab');
+                expect(
+                    await page.evaluate(
+                        () =>
+                            document.activeElement === document.body ||
+                            Boolean(
+                                document.activeElement?.closest('dialog:modal'),
+                            ),
+                    ),
+                ).toBe(true);
+            }
+            await selected.focus();
+            await page.keyboard.press('Escape');
+            await expect(dialog).toBeHidden();
+            await expect(trigger(page)).toBeFocused();
+        });
+    }
+
+    test('uses native constraints and submits ISO through click, Enter and requestSubmit', async ({
+        page,
+    }) => {
+        await open(page, 'components-dateinput--controlled');
+        const field = page.getByRole('textbox', { name: 'Payment deadline' });
+        const submitted = page.getByLabel('Submitted date');
+        await field.fill('29/02/1900');
+        await page.getByRole('button', { name: 'Save' }).click();
+        await expect(submitted).toHaveCount(0);
+        await field.fill('29/02/2000');
+        await page.getByRole('button', { name: 'Save' }).click();
+        await expect(submitted).toHaveText('2000-02-29');
+        await field.fill('31/12/2027');
+        await field.press('Enter');
+        await expect(submitted).toHaveText('2027-12-31');
+        await field.fill('01/01/2028');
+        await field.evaluate((input: HTMLInputElement) =>
+            input.form?.requestSubmit(),
+        );
+        await expect(submitted).toHaveText('2028-01-01');
+    });
+});

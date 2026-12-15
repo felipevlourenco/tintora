@@ -33,6 +33,13 @@ export {
 export { Checkbox, type CheckboxProps } from './Checkbox/Checkbox';
 export { Chip } from './Chip/Chip';
 export { Combobox, type ComboboxProps } from './Combobox/Combobox';
+export {
+    DateInput,
+    type DateInputProps,
+    type DateValue,
+    type DateInputLabels,
+    type DateInputInvalidReason,
+} from './DateInput/DateInput';
 export { Dot } from './Dot/Dot';
 export { Drawer, type DrawerProps } from './Drawer/Drawer';
 export { EmptyState, type EmptyStateProps } from './EmptyState/EmptyState';
