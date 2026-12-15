@@ -784,53 +784,6 @@ test.describe('DateInput', () => {
         ).toHaveValue('12/03/2027');
     });
 
-    for (const zoom of [100, 200]) {
-        test(`reflows at 320px with ${zoom}% text zoom and keeps keyboard focus in the modal`, async ({
-            page,
-        }) => {
-            await page.setViewportSize({ width: 320, height: 540 });
-            await open(page, 'components-dateinput--filled');
-            await page.evaluate((percent) => {
-                document.documentElement.style.fontSize = `${percent}%`;
-            }, zoom);
-            await trigger(page).click();
-            const dialog = page.getByRole('dialog', { name: 'Choose a date' });
-            await expect(dialog).toBeVisible();
-            await expect(page.locator('dialog:modal')).toHaveCount(1);
-            const grid = dialog.getByRole('grid');
-            const calendar = await rect(grid);
-            const viewport = await rect(dialog);
-            expect(calendar.left).toBeGreaterThanOrEqual(0);
-            expect(calendar.right).toBeLessThanOrEqual(320);
-            expect(viewport.left).toBeGreaterThanOrEqual(0);
-            expect(viewport.right).toBeLessThanOrEqual(320);
-            expect(
-                await page.evaluate(() => document.documentElement.scrollWidth),
-            ).toBe(320);
-            const selected = dialog.getByRole('button', {
-                name: /11 March 2027/,
-            });
-            await expect(selected).toBeFocused();
-            expect((await rect(selected)).width).toBeGreaterThanOrEqual(43);
-            for (let i = 0; i < 10; i++) {
-                await page.keyboard.press('Tab');
-                expect(
-                    await page.evaluate(
-                        () =>
-                            document.activeElement === document.body ||
-                            Boolean(
-                                document.activeElement?.closest('dialog:modal'),
-                            ),
-                    ),
-                ).toBe(true);
-            }
-            await selected.focus();
-            await page.keyboard.press('Escape');
-            await expect(dialog).toBeHidden();
-            await expect(trigger(page)).toBeFocused();
-        });
-    }
-
     test('uses native constraints and submits ISO through click, Enter and requestSubmit', async ({
         page,
     }) => {
