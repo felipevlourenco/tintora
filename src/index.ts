@@ -34,6 +34,15 @@ export { Drawer, type DrawerProps } from './Drawer/Drawer';
 export { EmptyState, type EmptyStateProps } from './EmptyState/EmptyState';
 export { Fab, type FabPosition, type FabProps } from './Fab/Fab';
 export {
+    FileItem,
+    type FileAction,
+    type FileItemData,
+    type FileItemLabels,
+    type FileItemProps,
+    type FileStatus,
+} from './FileList/FileItem';
+export { FileList, type FileListProps } from './FileList/FileList';
+export {
     FileUpload,
     type FileRejection,
     type FileRejectionReason,

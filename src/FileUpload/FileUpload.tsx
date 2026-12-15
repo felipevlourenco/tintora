@@ -11,6 +11,7 @@ import { Button } from '../Button/Button';
 import { RequiredMark } from '../TextField/RequiredMark';
 import '../TextField/TextField.css';
 import { clsx } from '../utils/clsx';
+import { formatBytes } from '../utils/formatBytes';
 import './FileUpload.css';
 import { validateFiles, type FileRejection } from './validateFiles';
 
@@ -72,23 +73,6 @@ export interface FileUploadProps {
     id?: string;
     className?: string;
     'aria-describedby'?: string;
-}
-
-const KB = 1024;
-const UNITS = ['byte', 'kilobyte', 'megabyte', 'gigabyte'] as const;
-
-function formatBytes(bytes: number) {
-    let size = bytes;
-    let unit = 0;
-    while (size >= KB && unit < UNITS.length - 1) {
-        size /= KB;
-        unit++;
-    }
-    return new Intl.NumberFormat(undefined, {
-        style: 'unit',
-        unit: UNITS[unit],
-        maximumFractionDigits: 1,
-    }).format(size);
 }
 
 /** Decorative: the zone's title says what to do. */

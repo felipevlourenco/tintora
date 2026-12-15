@@ -180,6 +180,59 @@ test.describe('FileUpload', () => {
     });
 });
 
+test.describe('FileItem', () => {
+    test('a long name is cut with an ellipsis and never pushes the actions out of a 280px row', async ({
+        page,
+    }) => {
+        await open(page, 'components-fileitem--narrow');
+        const row = await rect(page.locator('.tintora-file-item'));
+        const name = page.locator('.tintora-file-item__name');
+        const [n, actions] = await Promise.all([
+            rect(name),
+            rect(page.locator('.tintora-file-item__actions')),
+        ]);
+        expect(row.width).toBeCloseTo(280, 0);
+        expect(actions.right).toBeLessThanOrEqual(row.right + 0.5);
+        expect(n.right).toBeLessThanOrEqual(actions.left);
+        const cut = await name.evaluate(
+            (el) => el.scrollWidth > el.clientWidth,
+        );
+        expect(cut).toBe(true);
+        await expect(name).toHaveCSS('text-overflow', 'ellipsis');
+    });
+
+    test('the progress bar fills the width between the icon and the actions', async ({
+        page,
+    }) => {
+        await open(page, 'components-fileitem--uploading');
+        const [body, bar] = await Promise.all([
+            rect(page.locator('.tintora-file-item__body')),
+            rect(page.locator('.tintora-progress-bar')),
+        ]);
+        expect(bar.width).toBeCloseTo(body.width, 0);
+    });
+});
+
+test.describe('FileList', () => {
+    test('rows stack and nothing scrolls sideways on a phone', async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width: 320, height: 700 });
+        await open(page, 'components-filelist--long-names');
+        const overflow = await page.evaluate(
+            () => document.documentElement.scrollWidth - window.innerWidth,
+        );
+        expect(overflow).toBeLessThanOrEqual(0);
+        const tops = await page
+            .locator('.tintora-file-list__item')
+            .evaluateAll((els) =>
+                els.map((el) => el.getBoundingClientRect().top),
+            );
+        expect(tops).toEqual([...tops].sort((a, b) => a - b));
+        expect(new Set(tops).size).toBe(tops.length);
+    });
+});
+
 test.describe('MediaCard', () => {
     test('cards in a grid share a row instead of collapsing to one column', async ({
         page,
