@@ -43,6 +43,12 @@ export {
 } from './FileList/FileItem';
 export { FileList, type FileListProps } from './FileList/FileList';
 export {
+    FilePreview,
+    FilePreviewBody,
+    type FilePreviewBodyProps,
+    type FilePreviewProps,
+} from './FilePreview/FilePreview';
+export {
     FileUpload,
     type FileRejection,
     type FileRejectionReason,

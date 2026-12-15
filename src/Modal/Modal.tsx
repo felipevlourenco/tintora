@@ -29,8 +29,13 @@ export interface ModalProps extends Omit<
     status?: ModalStatus;
     /** The buttons, laid out right-aligned (stacked when centred). */
     actions?: ReactNode;
-    /** Max width: 400 / 520 / 640. @default 'md' */
-    size?: 'sm' | 'md' | 'lg';
+    /**
+     * Max width: 400 / 520 / 640. `full` is a viewer that fills the viewport
+     * (edge to edge on a phone): the dialog stays put and only its content
+     * scrolls, so give the content `min-height: 0` and `overflow: auto`.
+     * @default 'md'
+     */
+    size?: 'sm' | 'md' | 'lg' | 'full';
     /** @default 'start' */
     align?: 'start' | 'center';
     /**
