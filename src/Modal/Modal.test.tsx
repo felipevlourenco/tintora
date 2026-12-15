@@ -36,6 +36,11 @@ describe('Modal', () => {
         expect(screen.getByRole('alertdialog')).toBeInTheDocument();
     });
 
+    it('has a viewport-sized `full` size', () => {
+        setup({ size: 'full' });
+        expect(screen.getByRole('dialog')).toHaveClass('tintora-modal--full');
+    });
+
     it('takes a translated close button label', () => {
         setup({ closeLabel: 'Fechar' });
         expect(

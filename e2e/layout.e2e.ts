@@ -233,6 +233,99 @@ test.describe('FileList', () => {
     });
 });
 
+test.describe('FilePreview', () => {
+    const openPreview = async (page: Page, id: string) => {
+        await open(page, id);
+        await page.getByRole('button').first().click();
+        await page.locator('dialog[open]').waitFor();
+        await page.evaluate(() => document.fonts.ready);
+        // The dialog fades and scales in; measure once it is still.
+        await page.waitForTimeout(300);
+    };
+
+    test('fits the viewport, and only the content scrolls while the title, close button and toolbar stay', async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width: 1280, height: 800 });
+        await openPreview(page, 'components-filepreview--large-scrollable');
+        const dialog = page.locator('dialog[open]');
+        const d = await rect(dialog);
+        expect(d.top).toBeGreaterThanOrEqual(0);
+        expect(d.bottom).toBeLessThanOrEqual(800);
+        expect(d.height).toBeGreaterThan(700);
+        const scroll = page.locator('.tintora-file-preview__body');
+        const [close, tools, before] = [
+            rect(dialog.getByRole('button', { name: 'Close' })),
+            rect(page.locator('.tintora-file-preview__toolbar')),
+            scroll.evaluate((el) => el.scrollHeight - el.clientHeight),
+        ];
+        expect(await before).toBeGreaterThan(1000);
+        await scroll.evaluate((el) => (el.scrollTop = 2000));
+        const after = await Promise.all([
+            rect(dialog.getByRole('button', { name: 'Close' })),
+            rect(page.locator('.tintora-file-preview__toolbar')),
+        ]);
+        expect(after[0].top).toBe((await close).top);
+        expect(after[1].top).toBe((await tools).top);
+        const dialogScrolls = await dialog.evaluate(
+            (el) => el.scrollHeight > el.clientHeight,
+        );
+        expect(dialogScrolls).toBe(false);
+    });
+
+    test('goes edge to edge on a phone, and a long file name wraps clear of the close button', async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width: 375, height: 667 });
+        await openPreview(page, 'components-filepreview--long-filename');
+        const dialog = page.locator('dialog[open]');
+        const [d, title, close] = await Promise.all([
+            rect(dialog),
+            rect(dialog.getByRole('heading', { level: 2 })),
+            rect(dialog.getByRole('button', { name: 'Close' })),
+        ]);
+        expect([d.left, d.top, d.width, d.height]).toEqual([0, 0, 375, 667]);
+        // The heading's box keeps room for the close button in its padding.
+        const padding = await dialog
+            .getByRole('heading', { level: 2 })
+            .evaluate((el) => parseFloat(getComputedStyle(el).paddingRight));
+        expect(title.right - padding).toBeLessThanOrEqual(close.left);
+        const overflow = await page.evaluate(
+            () => document.documentElement.scrollWidth - window.innerWidth,
+        );
+        expect(overflow).toBeLessThanOrEqual(0);
+    });
+
+    test('Escape closes it and focus goes back to the button that opened it', async ({
+        page,
+    }) => {
+        await openPreview(page, 'components-filepreview--mock-document');
+        await page.keyboard.press('Escape');
+        await expect(page.locator('dialog[open]')).toHaveCount(0);
+        await expect(page.getByRole('button').first()).toBeFocused();
+    });
+
+    test('the loading and failed states sit in the middle of the preview', async ({
+        page,
+    }) => {
+        await openPreview(page, 'components-filepreview--failed');
+        const [body, state] = await Promise.all([
+            rect(page.locator('.tintora-file-preview__body')),
+            rect(
+                page.locator(
+                    '.tintora-file-preview__state .tintora-empty-state',
+                ),
+            ),
+        ]);
+        expect(state.left + state.width / 2).toBeCloseTo(
+            body.left + body.width / 2,
+            0,
+        );
+        expect(state.top).toBeGreaterThan(body.top);
+        expect(state.bottom).toBeLessThan(body.bottom);
+    });
+});
+
 test.describe('MediaCard', () => {
     test('cards in a grid share a row instead of collapsing to one column', async ({
         page,

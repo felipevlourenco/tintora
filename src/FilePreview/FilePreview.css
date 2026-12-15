@@ -1,0 +1,62 @@
+/* Long file names wrap anywhere instead of running under the close button. */
+.tintora-file-preview .tintora-modal__title {
+    overflow-wrap: anywhere;
+}
+
+/* Fills what the dialog leaves; min-height: 0 lets the body shrink and scroll
+   instead of growing the dialog. */
+.tintora-file-preview__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+}
+
+.tintora-file-preview__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+.tintora-file-preview__tools,
+.tintora-file-preview__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.tintora-file-preview__actions {
+    margin-inline-start: auto;
+}
+
+.tintora-file-preview__body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: var(--tintora-radius-16);
+    background: var(--tintora-fill-subtle);
+}
+.tintora-file-preview__body:focus-visible {
+    outline: 2px solid var(--tintora-focus);
+    outline-offset: -2px;
+}
+
+/* Loading, error and empty sit in the middle of the stage. */
+.tintora-file-preview__state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    text-align: center;
+}
+.tintora-file-preview__loading {
+    font: var(--tintora-font-body);
+    color: var(--tintora-text-muted);
+}
