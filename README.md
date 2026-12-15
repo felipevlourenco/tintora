@@ -167,6 +167,7 @@ Every component has a story with all its variants in the [Storybook](https://fel
 | `QuantityInput` | A whole number with minus and plus buttons, for a cart.                                       |
 | `Slider`        | A range input with the filled track in the accent.                                            |
 | `Textarea`      | A labelled multi-line field with hint, error and `required`, like `TextField`.                |
+| `FileUpload`    | A file picker with drag and drop, `accept`, size and count limits. It only collects `File`s.  |
 | `RatingInput`   | A star rating the user sets: radio buttons drawn as stars.                                    |
 
 ### Display
