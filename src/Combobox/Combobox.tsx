@@ -16,6 +16,7 @@ import { useTopLayerPosition } from '../hooks/useTopLayerPosition';
 import { SelectContext } from '../Select/SelectContext';
 import { SelectOption } from '../Select/SelectOption';
 import { clsx } from '../utils/clsx';
+import { fold, stepEnabled } from '../utils/listNavigation';
 import { dropdownTop } from '../utils/placement';
 // The field and the popup look like a TextField and a Select's list.
 import '../Select/Select.css';
@@ -65,10 +66,6 @@ interface UncontrolledProps<T extends string> {
 
 export type ComboboxProps<T extends string = string> = ComboboxBaseProps<T> &
     (ControlledProps<T> | UncontrolledProps<T>);
-
-/** Lower case with the accents removed, so "sao" finds "São Paulo". */
-const fold = (text: string) =>
-    text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 /**
  * A `Select` you can type into: the list narrows to the options that contain
@@ -122,18 +119,6 @@ export function Combobox<T extends string>({
     const shown = filterOptions(query);
 
     const firstEnabled = (list = shown) => list.findIndex((o) => !o.disabled);
-    /** The next enabled option in a direction; stays put at the ends. */
-    const step = (from: number, direction: 1 | -1) => {
-        for (
-            let i = from + direction;
-            i >= 0 && i < shown.length;
-            i += direction
-        ) {
-            if (!shown[i].disabled) return i;
-        }
-        return from;
-    };
-
     const openList = () => {
         if (open) return;
         const index = shown.findIndex(
@@ -174,7 +159,11 @@ export function Combobox<T extends string>({
                 setActiveIndex(
                     activeIndex < 0
                         ? firstEnabled()
-                        : step(activeIndex, event.key === 'ArrowDown' ? 1 : -1),
+                        : stepEnabled(
+                              shown,
+                              activeIndex,
+                              event.key === 'ArrowDown' ? 1 : -1,
+                          ),
                 );
                 return;
             case 'Enter':

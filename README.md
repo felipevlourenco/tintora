@@ -132,7 +132,7 @@ Props passed from a Server Component must be serialisable, so event handlers (`o
 
 ## 🪟 Controlled overlays
 
-Modal, Drawer, BottomSheet and Popover are controlled: your state owns `open`.
+Modal, Drawer, BottomSheet, Popover and CommandPalette are controlled: your state owns `open`.
 
 ```tsx
 import { useState } from 'react';
@@ -236,15 +236,16 @@ Every component has a story with all its variants in the [Storybook](https://fel
 
 ### Overlays
 
-| Component     | What it is                                                                                                                              |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `Tooltip`     | A hint on hover and focus: optional title, shortcut and icon, start/end alignment, fixed light or dark tone, no arrow.                  |
-| `Popover`     | A small floating panel anchored to a trigger. Flips at the viewport edge.                                                               |
-| `Menu`        | A menu of actions (`MenuItem`, `MenuSeparator`) that opens from a button. Arrow keys, Esc, outside click.                               |
-| `Modal`       | A dialog on native `<dialog>`: focus trap, Esc, scrim click, scroll lock. `size="full"` fills the viewport.                             |
-| `FilePreview` | A full-screen `Modal` for a file: you pass the preview, a toolbar, loading and error. `FilePreviewBody` is the same without the dialog. |
-| `Drawer`      | A panel that slides in from any edge. A scrim click or Esc closes it.                                                                   |
-| `BottomSheet` | A `Drawer` from the bottom with a grabber, a title and `BottomSheetOption` rows.                                                        |
+| Component        | What it is                                                                                                                              |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `Tooltip`        | A hint on hover and focus: optional title, shortcut and icon, start/end alignment, fixed light or dark tone, no arrow.                  |
+| `Popover`        | A small floating panel anchored to a trigger. Flips at the viewport edge.                                                               |
+| `Menu`           | A menu of actions (`MenuItem`, `MenuSeparator`) that opens from a button. Arrow keys, Esc, outside click.                               |
+| `Modal`          | A dialog on native `<dialog>`: focus trap, Esc, scrim click, scroll lock. `size="full"` fills the viewport.                             |
+| `FilePreview`    | A full-screen `Modal` for a file: you pass the preview, a toolbar, loading and error. `FilePreviewBody` is the same without the dialog. |
+| `CommandPalette` | A searchable list of actions in a `Modal`, opened with Cmd+K or Ctrl+K.                                                                 |
+| `Drawer`         | A panel that slides in from any edge. A scrim click or Esc closes it.                                                                   |
+| `BottomSheet`    | A `Drawer` from the bottom with a grabber, a title and `BottomSheetOption` rows.                                                        |
 
 ## 🏗️ Architecture
 

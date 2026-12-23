@@ -34,6 +34,11 @@ export { Checkbox, type CheckboxProps } from './Checkbox/Checkbox';
 export { Chip } from './Chip/Chip';
 export { Combobox, type ComboboxProps } from './Combobox/Combobox';
 export {
+    CommandPalette,
+    type CommandPaletteItem,
+    type CommandPaletteProps,
+} from './CommandPalette/CommandPalette';
+export {
     DateInput,
     type DateInputProps,
     type DateValue,

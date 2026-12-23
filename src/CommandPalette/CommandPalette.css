@@ -1,0 +1,115 @@
+/* On top of Modal's box. It hangs from a fixed height on screen, so it does not
+   re-centre, and jump, as the list gets shorter. */
+.tintora-modal.tintora-command-palette {
+    margin-block: 12vh auto;
+    max-height: min(480px, calc(100dvh - 12vh - 16px));
+    padding: 12px;
+    gap: 8px;
+    overflow: hidden;
+    border-radius: var(--tintora-radius-28);
+}
+
+/* The title names the dialog for screen readers only. */
+.tintora-command-palette > .tintora-modal__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Modal's close button sits beside the search field. */
+.tintora-command-palette > .tintora-modal__close {
+    top: 16px;
+    right: 12px;
+}
+.tintora-command-palette__search {
+    flex-shrink: 0;
+    margin-right: 48px;
+}
+
+.tintora-command-palette__list {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.tintora-command-palette__heading {
+    padding: 10px 12px 4px;
+    font: var(--tintora-font-caption);
+    font-weight: var(--tintora-font-weight-bold);
+    color: var(--tintora-text-muted);
+}
+
+.tintora-command-palette__option {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: var(--tintora-radius-12);
+    font: var(--tintora-font-button);
+    cursor: pointer;
+    user-select: none;
+}
+.tintora-command-palette__option[aria-selected='true'] {
+    background: var(--tintora-fill-subtle);
+}
+.tintora-command-palette__option[aria-disabled='true'] {
+    opacity: var(--tintora-opacity-disabled);
+    cursor: not-allowed;
+}
+
+.tintora-command-palette__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--tintora-text-muted);
+}
+.tintora-command-palette__icon > svg {
+    width: 18px;
+    height: 18px;
+}
+.tintora-command-palette__label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.tintora-command-palette__hint {
+    font: var(--tintora-font-caption);
+    color: var(--tintora-text-muted);
+}
+
+.tintora-command-palette__empty {
+    padding: 16px 12px;
+    font: var(--tintora-font-body);
+    color: var(--tintora-text-muted);
+    text-align: center;
+}
+/* Kept in the page for screen readers, but taking no room. */
+.tintora-command-palette__empty:empty {
+    position: absolute;
+    padding: 0;
+}
+
+@media (pointer: coarse) {
+    .tintora-command-palette__option {
+        min-height: 44px;
+    }
+    .tintora-command-palette > .tintora-modal__close {
+        top: 14px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* Forced colors drops backgrounds, so mark the active item by outline. */
+@media (forced-colors: active) {
+    .tintora-command-palette__option[aria-selected='true'] {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
+}
