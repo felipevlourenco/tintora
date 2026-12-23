@@ -50,6 +50,7 @@
 /* 44 - 20 - 2 * 3 */
 .tintora-switch__input:checked + .tintora-switch__track::after {
     transform: translateX(18px);
+    background: var(--tintora-switch-knob-on);
 }
 .tintora-switch__input:focus-visible + .tintora-switch__track {
     outline: 2px solid var(--tintora-focus);

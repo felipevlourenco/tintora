@@ -2,7 +2,7 @@ import { clsx } from '../utils/clsx';
 import type { HTMLAttributes, ReactNode } from 'react';
 import './Tag.css';
 
-type TagVariant = 'neutral' | 'success' | 'accent' | 'card';
+type TagVariant = 'neutral' | 'success' | 'accent' | 'card' | 'up' | 'down';
 type TagSize = 'small' | 'medium' | 'large';
 
 export interface TagProps extends HTMLAttributes<HTMLSpanElement> {

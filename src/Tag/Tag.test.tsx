@@ -8,7 +8,14 @@ import { Tag, type TagProps } from './Tag';
 // Vitest blanks CSS imports, so read the stylesheet source directly.
 const css = readFileSync(join(import.meta.dirname, 'Tag.css'), 'utf8');
 
-const variants = ['neutral', 'success', 'accent', 'card'] as const;
+const variants = [
+    'neutral',
+    'success',
+    'accent',
+    'card',
+    'up',
+    'down',
+] as const;
 const sizes = ['small', 'medium', 'large'] as const;
 
 const setup = (props: Partial<TagProps> = {}) =>

@@ -25,7 +25,16 @@
     color: var(--tintora-color-on-accent-deep);
     font-weight: var(--tintora-font-weight-bold);
 }
-/* For use on a card, which is light in both themes */
+/* A change for the better or worse, or a good or bad status */
+.tintora-tag--up {
+    background-color: var(--tintora-delta-up-bg);
+    color: var(--tintora-delta-up-fg);
+}
+.tintora-tag--down {
+    background-color: var(--tintora-delta-down-bg);
+    color: var(--tintora-delta-down-fg);
+}
+/* For use on a card */
 .tintora-tag--card {
     background-color: var(--tintora-chip-bg);
     color: var(--tintora-chip-fg);

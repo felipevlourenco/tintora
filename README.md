@@ -81,6 +81,14 @@ Tintora is dark by default and follows the OS preference. Force a theme with `da
 <html data-theme="light"></html>
 ```
 
+There is also a second style, Stone (ink, stone and paper). It applies to the whole page, and `data-theme` picks dark or light as usual:
+
+```html
+<html data-style="stone"></html>
+```
+
+Tintora does not load fonts. The default style uses [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) and Stone uses [Outfit](https://fonts.google.com/specimen/Outfit), so add the one you need.
+
 Colours, radii, type and shadows are CSS custom properties prefixed `--tintora-`, so you can override them in your own CSS.
 
 ## ⚡ Server Components
@@ -176,11 +184,11 @@ Every component has a story with all its variants in the [Storybook](https://fel
 | Component             | What it is                                                                                     |
 | --------------------- | ---------------------------------------------------------------------------------------------- |
 | `Avatar`              | An image with an initials fallback.                                                            |
-| `Card`                | A surface or list-row card, and a selectable variant (`SelectableCard`).                       |
+| `Card`                | A surface, list-row, ink or stone card, and a selectable variant (`SelectableCard`).           |
 | `MediaCard`           | A card of slots: media, badge, action, title, meta and footer. The title link covers the card. |
 | `MediaCardSkeleton`   | A shimmering placeholder with a `MediaCard`'s layout, for loading grids.                       |
 | `MediaCarousel`       | A picture with floating arrows and a strip of thumbnails (hidden on small screens).            |
-| `Tag`                 | A small label in `neutral`, `success`, `accent` or `card`.                                     |
+| `Tag`                 | A small label in `neutral`, `success`, `accent`, `card`, `up` or `down`.                       |
 | `AttachmentIndicator` | A paperclip and a count, static or a button (and a `Popover` trigger). Zero is hidden.         |
 | `Dot`                 | An unread, read or section-tick marker.                                                        |
 | `Rating`              | A read-only star rating, with fractions and an optional count.                                 |

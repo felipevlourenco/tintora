@@ -10,7 +10,9 @@
     text-align: start;
 }
 
-/* Light card (light in both themes) */
+/* Main card (light in both themes by default; follows the theme in Stone) */
+.tintora-card--ink,
+.tintora-card--stone,
 .tintora-card--surface {
     padding: 18px 18px 18px 20px;
     border-color: var(--tintora-border-card);
@@ -20,6 +22,21 @@
     color: var(--tintora-color-ink);
     /* Secondary text inside the card: use as `color` on descriptions */
     --tintora-card-text-muted: var(--tintora-text-on-card-muted);
+}
+
+/* Dark in both themes, and tinted. Same box as the surface card. */
+.tintora-card--ink {
+    border-color: var(--tintora-border-card-ink);
+    background: var(--tintora-surface-card-ink);
+    color: var(--tintora-text-on-card-ink);
+    --tintora-card-text-muted: var(--tintora-text-on-card-ink-muted);
+}
+.tintora-card--stone {
+    background: var(--tintora-surface-card-stone);
+}
+/* The card Tag's own fill is the stone surface itself in the default style */
+.tintora-card--stone .tintora-tag--card {
+    background-color: var(--tintora-surface-card);
 }
 
 /* Translucent list row on the panel */

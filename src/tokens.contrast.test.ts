@@ -1,40 +1,29 @@
 // Guards the colour pairs that sit directly on each other (text on a fill) by
-// computing their WCAG contrast from tokens.css, in both themes. jsdom has no
+// computing their WCAG contrast from tokens.css, in every style and theme. jsdom has no
 // CSS, so axe cannot do this in the unit tests; the Storybook a11y panel does,
 // but only when someone looks. A pair that drops below its minimum fails here.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+// @ts-expect-error untyped build script
+import { readStyles } from '../scripts/check-tokens.mjs';
 
-const css = readFileSync(
-    join(import.meta.dirname, 'tokens.css'),
-    'utf8',
-).replace(/\/\*[\s\S]*?\*\//g, ''); // comments hold braces and colons
+const css = readFileSync(join(import.meta.dirname, 'tokens.css'), 'utf8');
 
-// `selector { ...declarations }` at the top level (the file has no nesting
-// outside the @media block, which this skips).
-function blocks(source: string) {
-    const out: Record<string, Record<string, string>> = {};
-    for (const [, selector, body] of source.matchAll(
-        /^([^@{}\n/][^{}]*)\{([^{}]*)\}/gm,
-    )) {
-        const key = selector.replace(/\s+/g, ' ').trim();
-        out[key] = { ...out[key] };
-        for (const [, name, value] of body.matchAll(
-            /(--[\w-]+)\s*:\s*([^;]+);/g,
-        )) {
-            out[key][name] = value.trim();
-        }
-    }
-    return out;
-}
-
-const all = blocks(css);
-const constants = all[':root'] ?? {};
-const themes = {
-    dark: { ...constants, ...all[":root, [data-theme='dark']"] },
-    light: { ...constants, ...all["[data-theme='light']"] },
-};
+// Every style in each of its themes: "default dark", "default light", ...
+const themes: Record<string, Record<string, string>> = Object.fromEntries(
+    Object.entries(
+        readStyles(css) as Record<
+            string,
+            Record<string, Record<string, string>>
+        >,
+    ).flatMap(([style, modes]) =>
+        Object.entries(modes).map(([mode, tokens]) => [
+            `${style} ${mode}`,
+            tokens,
+        ]),
+    ),
+);
 
 function resolve(
     tokens: Record<string, string>,
@@ -66,6 +55,8 @@ const pairs: [string, string, number][] = [
     ['--tintora-color-on-accent', '--tintora-color-accent', 4.5],
     ['--tintora-color-on-accent-deep', '--tintora-color-accent-deep', 4.5],
     ['--tintora-control-on-fill', '--tintora-control-fill', 4.5],
+    // A checked switch's knob against its track: a graphic, so 3:1.
+    ['--tintora-switch-knob-on', '--tintora-control-fill', 3],
     ['--tintora-text-on-card-muted', '--tintora-surface-card', 4.5],
     ['--tintora-color-ink', '--tintora-surface-card', 4.5],
     ['--tintora-text-on-toast', '--tintora-surface-toast', 4.5],
@@ -75,6 +66,12 @@ const pairs: [string, string, number][] = [
     ['--tintora-menu-item-destructive', '--tintora-menu-bg', 4.5],
     ['--tintora-text-on-card-muted', '--tintora-menu-bg', 4.5],
     ['--tintora-chip-fg', '--tintora-chip-bg', 4.5],
+    ['--tintora-delta-up-fg', '--tintora-delta-up-bg', 4.5],
+    ['--tintora-delta-down-fg', '--tintora-delta-down-bg', 4.5],
+    ['--tintora-text-on-card-ink', '--tintora-surface-card-ink', 4.5],
+    ['--tintora-text-on-card-ink-muted', '--tintora-surface-card-ink', 4.5],
+    ['--tintora-color-ink', '--tintora-surface-card-stone', 4.5],
+    ['--tintora-text-on-card-muted', '--tintora-surface-card-stone', 4.5],
     ['--tintora-chip-selected-fg', '--tintora-chip-selected-bg', 4.5],
     ['--tintora-text-on-tooltip', '--tintora-surface-tooltip', 4.5],
     ['--tintora-text-on-tooltip-muted', '--tintora-surface-tooltip', 4.5],
@@ -94,9 +91,9 @@ const pairs: [string, string, number][] = [
 const hex = /^#[0-9a-f]{6}$/i;
 
 describe('token contrast', () => {
-    it('parses both themes', () => {
-        expect(themes.dark['--tintora-surface-toast']).toBeDefined();
-        expect(themes.light['--tintora-surface-card']).toBeDefined();
+    it('parses both default themes', () => {
+        expect(themes['default dark']['--tintora-surface-toast']).toBeDefined();
+        expect(themes['default light']['--tintora-surface-card']).toBeDefined();
     });
 
     // A pair whose tokens are missing is skipped below, so a typo or a rename
