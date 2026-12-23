@@ -32,7 +32,7 @@ Tintora is a lightweight React component library with a glassy, dark-first style
 
 - **40+ components**: actions, form controls, data display, feedback and overlays, each with a story for every variant.
 - **Accessible by default**: real roles and labels, keyboard support, focus handling and reduced motion respected, checked with axe in the tests.
-- **Dark and light themes** from one set of design tokens, following the OS or forced with an attribute.
+- **Two styles, each dark and light**: the glassy default and Stone, built from design tokens, following the OS or forced with an attribute.
 - **TypeScript-first**: every component exports its props type.
 - **Native platform features** where they exist: `<dialog>` for modals and drawers, the top layer for popovers, CSS for animation.
 - **Server Components friendly**: components without hooks ship plain, so they work in Next.js without a directive.
@@ -81,15 +81,39 @@ Tintora is dark by default and follows the OS preference. Force a theme with `da
 <html data-theme="light"></html>
 ```
 
+A `<Card variant="ink">` is dark in both themes, along with everything inside it.
+
+### Stone
+
 There is also a second style, Stone (ink, stone and paper). It applies to the whole page, and `data-theme` picks dark or light as usual:
 
 ```html
 <html data-style="stone"></html>
 ```
 
+In the default style `surface` and `stone` cards are light in both themes. In Stone they follow the theme, so for text inside them keep the inherited colour or use `var(--tintora-color-ink)`, not a fixed dark one.
+
+### Fonts
+
 Tintora does not load fonts. The default style uses [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) and Stone uses [Outfit](https://fonts.google.com/specimen/Outfit), so add the one you need.
 
+### Overriding tokens
+
 Colours, radii, type and shadows are CSS custom properties prefixed `--tintora-`, so you can override them in your own CSS.
+
+Stone sets its accent, chip, menu and chart colours per theme, with more specific selectors, so a plain `:root` rule does not change them. Use these two selectors, in CSS loaded after Tintora's:
+
+```css
+:root[data-style='stone']:root,
+:root[data-style='stone'] [data-theme] {
+    --tintora-color-accent-deep: #0f7a55;
+    --tintora-color-accent-deep-hover: #0c6646;
+    --tintora-color-accent-deep-pressed: #0a5238;
+    --tintora-color-on-accent-deep: #ffffff;
+}
+```
+
+The second selector covers wrappers with their own `data-theme`, including `ink` cards.
 
 ## ⚡ Server Components
 
@@ -257,7 +281,7 @@ src/
     <Component>.test.tsx     tests
   hooks/                     shared hooks (outside press, escape key, ...)
   utils/                     shared helpers
-  tokens.css                 design tokens, dark and light
+  tokens.css                 design tokens: both styles, dark and light
   index.ts                   public exports
 docs/                        Storybook documentation pages and assets
 e2e/                         layout checks that need a real browser
