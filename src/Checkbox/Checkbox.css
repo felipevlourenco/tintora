@@ -42,7 +42,9 @@
     opacity: 0;
 }
 
-.tintora-checkbox__input:enabled:hover + .tintora-checkbox__box {
+/* Unchecked only: the hover tint would replace the fill behind the check. */
+.tintora-checkbox__input:enabled:not(:checked, :indeterminate):hover
+    + .tintora-checkbox__box {
     border-color: var(--tintora-control-fill);
     background: var(--tintora-control-hover-tint);
 }

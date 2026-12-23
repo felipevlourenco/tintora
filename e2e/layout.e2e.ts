@@ -806,3 +806,22 @@ test.describe('DateInput', () => {
         await expect(submitted).toHaveText('2028-01-01');
     });
 });
+
+test.describe('Checkbox', () => {
+    test('hovering a checked or mixed box keeps the fill behind its mark', async ({
+        page,
+    }) => {
+        // The hover tint outranked the fill and left the mark nearly invisible.
+        for (const story of ['checked', 'indeterminate']) {
+            await open(page, `components-checkbox--${story}`);
+            const box = page.locator('.tintora-checkbox__box');
+            const fill = () =>
+                box.evaluate((el) => getComputedStyle(el).backgroundColor);
+            const resting = await fill();
+            await page.locator('.tintora-checkbox__input').hover();
+            // Outlast the 150ms background transition.
+            await page.waitForTimeout(300);
+            expect(await fill()).toBe(resting);
+        }
+    });
+});
