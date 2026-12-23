@@ -42,6 +42,27 @@ describe('Card', () => {
         expect(card).not.toHaveClass('tintora-card--surface');
     });
 
+    it.each(['ink', 'stone'] as const)('applies the %s variant', (variant) => {
+        setup({ variant });
+        const card = screen.getByTestId('card');
+        expect(card).toHaveClass(`tintora-card--${variant}`);
+        expect(css).toContain(`.tintora-card--${variant} {`);
+    });
+
+    // An ink card is dark in both themes, so what is inside it has to be too.
+    it('puts only the ink card in the dark theme', () => {
+        setup({ variant: 'ink' });
+        expect(screen.getByTestId('card')).toHaveAttribute(
+            'data-theme',
+            'dark',
+        );
+    });
+
+    it('leaves the other variants in the page theme', () => {
+        setup({ variant: 'stone' });
+        expect(screen.getByTestId('card')).not.toHaveAttribute('data-theme');
+    });
+
     it.each(['div', 'section', 'article'] as const)('renders as %s', (as) => {
         setup({ as });
         expect(screen.getByTestId('card').tagName).toBe(as.toUpperCase());
@@ -108,7 +129,7 @@ describe('Card', () => {
     });
 
     describe('stylesheet', () => {
-        it.each(['surface', 'row'])(
+        it.each(['surface', 'row', 'ink', 'stone'])(
             'defines .tintora-card--%s exactly once',
             (name) => {
                 const rule = new RegExp(`\\.tintora-card--${name}\\s*\\{`, 'g');

@@ -5,8 +5,12 @@ import './Card.css';
 type CardElement = 'article' | 'div' | 'section' | 'li';
 
 export interface CardProps extends HTMLAttributes<HTMLElement> {
-    /** `surface` is the light card; `row` is the translucent list row. @default 'surface' */
-    variant?: 'surface' | 'row';
+    /**
+     * `surface` is the main card, `row` the translucent list row, `stone` a
+     * tinted card and `ink` a card that is dark in both themes.
+     * @default 'surface'
+     */
+    variant?: 'surface' | 'row' | 'ink' | 'stone';
     /** The element to render. @default 'article' */
     as?: CardElement;
 }
@@ -19,6 +23,8 @@ export function Card({
 }: CardProps) {
     return (
         <Element
+            // Whatever goes inside an ink card gets the dark theme's colours.
+            data-theme={variant === 'ink' ? 'dark' : undefined}
             {...props}
             className={clsx(
                 'tintora-card',

@@ -81,6 +81,34 @@ export const Stat: Story = {
     ),
 };
 
+/**
+ * `ink` is dark in both themes; `stone` is a tinted card. On `stone`, as on
+ * `surface`, use the `card` Tag: a `neutral` one is made for dark surfaces.
+ */
+export const Feature: Story = {
+    render: () => (
+        <div style={{ ...column, gap: 16 }}>
+            {(['ink', 'stone'] as const).map((variant) => (
+                <Card key={variant} variant={variant}>
+                    <div style={{ ...column, gap: 6 }}>
+                        <span style={title}>Revenue</span>
+                        <span style={muted}>Compared with last month.</span>
+                        <div style={{ display: 'flex', gap: 8 }}>
+                            <Tag variant="up">+12.4%</Tag>
+                            <Tag
+                                variant={variant === 'ink' ? 'neutral' : 'card'}
+                            >
+                                30 days
+                            </Tag>
+                            <Tag variant="card">Online</Tag>
+                        </div>
+                    </div>
+                </Card>
+            ))}
+        </div>
+    ),
+};
+
 export const Content: Story = {
     render: () => (
         <Card>

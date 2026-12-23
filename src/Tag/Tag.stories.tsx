@@ -27,6 +27,12 @@ export const Variants: Story = {
             <Tag {...args} variant="accent">
                 New
             </Tag>
+            <Tag {...args} variant="up">
+                +12.4%
+            </Tag>
+            <Tag {...args} variant="down">
+                -3.1%
+            </Tag>
         </div>
     ),
 };
@@ -48,7 +54,7 @@ export const Sizes: Story = {
     ),
 };
 
-/** The `card` variant is made for cards, which are light in both themes. */
+/** The `card` variant is made for cards. */
 export const OnCard: Story = {
     render: (args) => (
         <div
